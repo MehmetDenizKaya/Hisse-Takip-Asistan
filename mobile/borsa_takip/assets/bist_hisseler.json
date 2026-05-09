@@ -1,0 +1,2852 @@
+[
+  {
+    "sembol": "A1CAP.IS",
+    "kisa": "A1CAP",
+    "isim": "A1 Capital Yatitim Menkul Degerler A.S."
+  },
+  {
+    "sembol": "A1YEN.IS",
+    "kisa": "A1YEN",
+    "isim": "A1 Yenilenebilir Enerji Uretim AS"
+  },
+  {
+    "sembol": "AAGYO.IS",
+    "kisa": "AAGYO",
+    "isim": "Agaoglu Avrasya Gayrimenkul Yatirim Ortakligi AS"
+  },
+  {
+    "sembol": "ACSEL.IS",
+    "kisa": "ACSEL",
+    "isim": "ACISELSAN ACIPAYAM SELÜLOZ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ADEL.IS",
+    "kisa": "ADEL",
+    "isim": "ADEL KALEMCİLİK TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "ADESE.IS",
+    "kisa": "ADESE",
+    "isim": "ADESE GAYRİMENKUL YATIRIM A.Ş."
+  },
+  {
+    "sembol": "ADGYO.IS",
+    "kisa": "ADGYO",
+    "isim": "Adra Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "AEFES.IS",
+    "kisa": "AEFES",
+    "isim": "ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "AFYON.IS",
+    "kisa": "AFYON",
+    "isim": "AFYON ÇİMENTO SANAYİ T.A.Ş."
+  },
+  {
+    "sembol": "AGESA.IS",
+    "kisa": "AGESA",
+    "isim": "AGESA HAYAT VE EMEKLİLİK A.Ş."
+  },
+  {
+    "sembol": "AGHOL.IS",
+    "kisa": "AGHOL",
+    "isim": "AG ANADOLU GRUBU HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "AGROT.IS",
+    "kisa": "AGROT",
+    "isim": "Agrotech Yuksek Teknoloji ve Yatirim AS"
+  },
+  {
+    "sembol": "AHGAZ.IS",
+    "kisa": "AHGAZ",
+    "isim": "AHLATCI DOĞAL GAZ DAĞITIM ENERJİ VE YATIRIM A.Ş."
+  },
+  {
+    "sembol": "AHSGY.IS",
+    "kisa": "AHSGY",
+    "isim": "Ahes Gayrimenkul Yatirim Ortakligi AS"
+  },
+  {
+    "sembol": "AKBNK.IS",
+    "kisa": "AKBNK",
+    "isim": "AKBANK T.A.Ş."
+  },
+  {
+    "sembol": "AKCNS.IS",
+    "kisa": "AKCNS",
+    "isim": "AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "AKENR.IS",
+    "kisa": "AKENR",
+    "isim": "AKENERJİ ELEKTRİK ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "AKFIS.IS",
+    "kisa": "AKFIS",
+    "isim": "Akfen insaat Turizm ve Ticaret AS"
+  },
+  {
+    "sembol": "AKFYE.IS",
+    "kisa": "AKFYE",
+    "isim": "AKFEN YENİLENEBİLİR ENERJİ A.Ş."
+  },
+  {
+    "sembol": "AKGRT.IS",
+    "kisa": "AKGRT",
+    "isim": "AKSİGORTA A.Ş."
+  },
+  {
+    "sembol": "AKHAN.IS",
+    "kisa": "AKHAN",
+    "isim": "Akhan Un Fabrikasi Ve Tarim Urunleri Gida Sanayi Ticaret Anonim Sirketi"
+  },
+  {
+    "sembol": "AKSA.IS",
+    "kisa": "AKSA",
+    "isim": "AKSA AKRİLİK KİMYA SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "AKSEN.IS",
+    "kisa": "AKSEN",
+    "isim": "AKSA ENERJİ ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "AKSUE.IS",
+    "kisa": "AKSUE",
+    "isim": "AKSU ENERJİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "AKYHO.IS",
+    "kisa": "AKYHO",
+    "isim": "AKDENİZ YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "ALARK.IS",
+    "kisa": "ALARK",
+    "isim": "ALARKO HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "ALBRK.IS",
+    "kisa": "ALBRK",
+    "isim": "ALBARAKA TÜRK KATILIM BANKASI A.Ş."
+  },
+  {
+    "sembol": "ALCAR.IS",
+    "kisa": "ALCAR",
+    "isim": "ALARKO CARRIER SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ALCTL.IS",
+    "kisa": "ALCTL",
+    "isim": "ALCATEL LUCENT TELETAŞ TELEKOMÜNİKASYON A.Ş."
+  },
+  {
+    "sembol": "ALFAS.IS",
+    "kisa": "ALFAS",
+    "isim": "ALFA SOLAR ENERJİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ALKA.IS",
+    "kisa": "ALKA",
+    "isim": "ALKİM KAĞIT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ALKIM.IS",
+    "kisa": "ALKIM",
+    "isim": "ALKİM ALKALİ KİMYA A.Ş."
+  },
+  {
+    "sembol": "ALKLC.IS",
+    "kisa": "ALKLC",
+    "isim": "Altinkilic Gida ve Sut Sanayi Ticaret AS"
+  },
+  {
+    "sembol": "ALTIN.IS",
+    "kisa": "ALTIN",
+    "isim": "DARPHANE ALTIN SERTİFİKASI"
+  },
+  {
+    "sembol": "ALTNY.IS",
+    "kisa": "ALTNY",
+    "isim": "Altinay Savunma Teknolojileri A.S."
+  },
+  {
+    "sembol": "ALVES.IS",
+    "kisa": "ALVES",
+    "isim": "Alves Kablo Sanayi ve Ticaret A. S."
+  },
+  {
+    "sembol": "ANELE.IS",
+    "kisa": "ANELE",
+    "isim": "ANEL ELEKTRİK PROJE TAAHHÜT VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ANGEN.IS",
+    "kisa": "ANGEN",
+    "isim": "ANATOLİA TANI VE BİYOTEKNOLOJİ ÜRÜNLERİ ARAŞTIRMA GELİŞTİRME SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ANHYT.IS",
+    "kisa": "ANHYT",
+    "isim": "ANADOLU HAYAT EMEKLİLİK A.Ş."
+  },
+  {
+    "sembol": "ANSGR.IS",
+    "kisa": "ANSGR",
+    "isim": "ANADOLU ANONİM TÜRK SİGORTA ŞİRKETİ"
+  },
+  {
+    "sembol": "ARASE.IS",
+    "kisa": "ARASE",
+    "isim": "DOĞU ARAS ENERJİ YATIRIMLARI A.Ş."
+  },
+  {
+    "sembol": "ARCLK.IS",
+    "kisa": "ARCLK",
+    "isim": "ARÇELİK A.Ş."
+  },
+  {
+    "sembol": "ARDYZ.IS",
+    "kisa": "ARDYZ",
+    "isim": "ARD GRUP BİLİŞİM TEKNOLOJİLERİ A.Ş."
+  },
+  {
+    "sembol": "ARENA.IS",
+    "kisa": "ARENA",
+    "isim": "ARENA BİLGİSAYAR SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ARFYE.IS",
+    "kisa": "ARFYE",
+    "isim": "ARF Bio Yenilenebilir Enerji Uretim AS"
+  },
+  {
+    "sembol": "ARMGD.IS",
+    "kisa": "ARMGD",
+    "isim": "Armada Gida Ticaret ve Sanayi Anonim Sirketi"
+  },
+  {
+    "sembol": "ARSAN.IS",
+    "kisa": "ARSAN",
+    "isim": "ARSAN TEKSTİL TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "ARTMS.IS",
+    "kisa": "ARTMS",
+    "isim": "Artemis Hali A. S."
+  },
+  {
+    "sembol": "ARZUM.IS",
+    "kisa": "ARZUM",
+    "isim": "ARZUM ELEKTRİKLİ EV ALETLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ASELS.IS",
+    "kisa": "ASELS",
+    "isim": "ASELSAN ELEKTRONİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ASTOR.IS",
+    "kisa": "ASTOR",
+    "isim": "ASTOR ENERJİ A.Ş."
+  },
+  {
+    "sembol": "ASUZU.IS",
+    "kisa": "ASUZU",
+    "isim": "ANADOLU ISUZU OTOMOTİV SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ATAKP.IS",
+    "kisa": "ATAKP",
+    "isim": "Atakey Patates Gida Sanayi ve Ticaret AS"
+  },
+  {
+    "sembol": "ATATP.IS",
+    "kisa": "ATATP",
+    "isim": "ATP YAZILIM VE TEKNOLOJİ A.Ş."
+  },
+  {
+    "sembol": "ATATR.IS",
+    "kisa": "ATATR",
+    "isim": "Ata Turizm Isletmecilik Tasimacilik Madencilik Kuyumculu"
+  },
+  {
+    "sembol": "ATEKS.IS",
+    "kisa": "ATEKS",
+    "isim": "AKIN TEKSTİL A.Ş."
+  },
+  {
+    "sembol": "ATLAS.IS",
+    "kisa": "ATLAS",
+    "isim": "ATLAS MENKUL KIYMETLER YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "ATSYH.IS",
+    "kisa": "ATSYH",
+    "isim": "ATLANTİS YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "AVGYO.IS",
+    "kisa": "AVGYO",
+    "isim": "AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "AVHOL.IS",
+    "kisa": "AVHOL",
+    "isim": "AVRUPA YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "AVOD.IS",
+    "kisa": "AVOD",
+    "isim": "A.V.O.D. KURUTULMUŞ GIDA VE TARIM ÜRÜNLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "AYCES.IS",
+    "kisa": "AYCES",
+    "isim": "ALTIN YUNUS ÇEŞME TURİSTİK TESİSLER A.Ş."
+  },
+  {
+    "sembol": "AYDEM.IS",
+    "kisa": "AYDEM",
+    "isim": "AYDEM YENİLENEBİLİR ENERJİ A.Ş."
+  },
+  {
+    "sembol": "AYEN.IS",
+    "kisa": "AYEN",
+    "isim": "AYEN ENERJİ A.Ş."
+  },
+  {
+    "sembol": "AYES.IS",
+    "kisa": "AYES",
+    "isim": "AYES ÇELİK HASIR VE ÇİT SANAYİ A.Ş."
+  },
+  {
+    "sembol": "AYGAZ.IS",
+    "kisa": "AYGAZ",
+    "isim": "AYGAZ A.Ş."
+  },
+  {
+    "sembol": "AZTEK.IS",
+    "kisa": "AZTEK",
+    "isim": "AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "BAGFS.IS",
+    "kisa": "BAGFS",
+    "isim": "BAGFAŞ BANDIRMA GÜBRE FABRİKALARI A.Ş."
+  },
+  {
+    "sembol": "BAHKM.IS",
+    "kisa": "BAHKM",
+    "isim": "Bahadir Kimya Sanayi Ve Ticaret Anonim Sirketi"
+  },
+  {
+    "sembol": "BAKAB.IS",
+    "kisa": "BAKAB",
+    "isim": "BAK AMBALAJ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BALAT.IS",
+    "kisa": "BALAT",
+    "isim": "BALATACILAR BALATACILIK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BALSU.IS",
+    "kisa": "BALSU",
+    "isim": "Balsu Gida Sanayi ve Ticaret Anonim Sirketi"
+  },
+  {
+    "sembol": "BANVT.IS",
+    "kisa": "BANVT",
+    "isim": "BANVİT BANDIRMA VİTAMİNLİ YEM SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "BARMA.IS",
+    "kisa": "BARMA",
+    "isim": "BAREM AMBALAJ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BASCM.IS",
+    "kisa": "BASCM",
+    "isim": "BAŞTAŞ BAŞKENT ÇİMENTO SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BASGZ.IS",
+    "kisa": "BASGZ",
+    "isim": "BAŞKENT DOĞALGAZ DAĞITIM GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "BAYRK.IS",
+    "kisa": "BAYRK",
+    "isim": "BAYRAK EBT TABAN SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BEGYO.IS",
+    "kisa": "BEGYO",
+    "isim": "Bati Ege Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "BERA.IS",
+    "kisa": "BERA",
+    "isim": "BERA HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "BESLR.IS",
+    "kisa": "BESLR",
+    "isim": "Besler Gida Ve Kimya Sanayi Ve Ticaret AS"
+  },
+  {
+    "sembol": "BESTE.IS",
+    "kisa": "BESTE",
+    "isim": "Best Brands Grup Enerji Yatirim as"
+  },
+  {
+    "sembol": "BEYAZ.IS",
+    "kisa": "BEYAZ",
+    "isim": "BEYAZ FİLO OTO KİRALAMA A.Ş."
+  },
+  {
+    "sembol": "BFREN.IS",
+    "kisa": "BFREN",
+    "isim": "BOSCH FREN SİSTEMLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BIENY.IS",
+    "kisa": "BIENY",
+    "isim": "BİEN YAPI ÜRÜNLERİ SANAYİ TURİZM VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BIGCH.IS",
+    "kisa": "BIGCH",
+    "isim": "BÜYÜK ŞEFLER GIDA TURİZM TEKSTİL DANIŞMANLIK ORGANİZASYON EĞİTİM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BIGEN.IS",
+    "kisa": "BIGEN",
+    "isim": "Birlesim Grup Enerji Yatirimlari AS"
+  },
+  {
+    "sembol": "BIGTK.IS",
+    "kisa": "BIGTK",
+    "isim": "Big Medya Teknoloji A.S."
+  },
+  {
+    "sembol": "BIMAS.IS",
+    "kisa": "BIMAS",
+    "isim": "BİM BİRLEŞİK MAĞAZALAR A.Ş."
+  },
+  {
+    "sembol": "BINBN.IS",
+    "kisa": "BINBN",
+    "isim": "Bin Ulasim Ve Akilli Sehir Teknolojileri AS"
+  },
+  {
+    "sembol": "BINHO.IS",
+    "kisa": "BINHO",
+    "isim": "1000 Yatirimlar Holding AS"
+  },
+  {
+    "sembol": "BIOEN.IS",
+    "kisa": "BIOEN",
+    "isim": "BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş."
+  },
+  {
+    "sembol": "BIZIM.IS",
+    "kisa": "BIZIM",
+    "isim": "BİZİM TOPTAN SATIŞ MAĞAZALARI A.Ş."
+  },
+  {
+    "sembol": "BJKAS.IS",
+    "kisa": "BJKAS",
+    "isim": "BEŞİKTAŞ FUTBOL YATIRIMLARI SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BLCYT.IS",
+    "kisa": "BLCYT",
+    "isim": "BİLİCİ YATIRIM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BLUME.IS",
+    "kisa": "BLUME",
+    "isim": "Blume Metal Kimya Anonim Sirketi"
+  },
+  {
+    "sembol": "BMSCH.IS",
+    "kisa": "BMSCH",
+    "isim": "BMS ÇELİK HASIR SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BMSTL.IS",
+    "kisa": "BMSTL",
+    "isim": "BMS BİRLEŞİK METAL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BNTAS.IS",
+    "kisa": "BNTAS",
+    "isim": "BANTAŞ BANDIRMA AMBALAJ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "BOBET.IS",
+    "kisa": "BOBET",
+    "isim": "BOĞAZİÇİ BETON SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BORLS.IS",
+    "kisa": "BORLS",
+    "isim": "Borlease Otomotiv AS"
+  },
+  {
+    "sembol": "BORSK.IS",
+    "kisa": "BORSK",
+    "isim": "Bor Seker A.S."
+  },
+  {
+    "sembol": "BOSSA.IS",
+    "kisa": "BOSSA",
+    "isim": "BOSSA TİCARET VE SANAYİ İŞLETMELERİ T.A.Ş."
+  },
+  {
+    "sembol": "BRISA.IS",
+    "kisa": "BRISA",
+    "isim": "BRİSA BRIDGESTONE SABANCI LASTİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BRKO.IS",
+    "kisa": "BRKO",
+    "isim": "BİRKO BİRLEŞİK KOYUNLULULAR MENSUCAT TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "BRKSN.IS",
+    "kisa": "BRKSN",
+    "isim": "BERKOSAN YALITIM VE TECRİT MADDELERİ ÜRETİM VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BRKVY.IS",
+    "kisa": "BRKVY",
+    "isim": "BİRİKİM VARLIK YÖNETİM A.Ş."
+  },
+  {
+    "sembol": "BRLSM.IS",
+    "kisa": "BRLSM",
+    "isim": "BİRLEŞİM MÜHENDİSLİK ISITMA SOĞUTMA HAVALANDIRMA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BRMEN.IS",
+    "kisa": "BRMEN",
+    "isim": "BİRLİK MENSUCAT TİCARET VE SANAYİ İŞLETMESİ A.Ş."
+  },
+  {
+    "sembol": "BRSAN.IS",
+    "kisa": "BRSAN",
+    "isim": "BORUSAN MANNESMANN BORU SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BRYAT.IS",
+    "kisa": "BRYAT",
+    "isim": "BORUSAN YATIRIM VE PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "BSOKE.IS",
+    "kisa": "BSOKE",
+    "isim": "BATISÖKE SÖKE ÇİMENTO SANAYİİ T.A.Ş."
+  },
+  {
+    "sembol": "BTCIM.IS",
+    "kisa": "BTCIM",
+    "isim": "BATIÇİM BATI ANADOLU ÇİMENTO SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "BUCIM.IS",
+    "kisa": "BUCIM",
+    "isim": "BURSA ÇİMENTO FABRİKASI A.Ş."
+  },
+  {
+    "sembol": "BULGS.IS",
+    "kisa": "BULGS",
+    "isim": "Bulls Girisim Sermayesi Yatirim Ortakligi Anonim Sirketi"
+  },
+  {
+    "sembol": "BURCE.IS",
+    "kisa": "BURCE",
+    "isim": "BURÇELİK BURSA ÇELİK DÖKÜM SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "BURVA.IS",
+    "kisa": "BURVA",
+    "isim": "BURÇELİK VANA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BVSAN.IS",
+    "kisa": "BVSAN",
+    "isim": "BÜLBÜLOĞLU VİNÇ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "BYDNR.IS",
+    "kisa": "BYDNR",
+    "isim": "Baydoner Restoranlari A.S."
+  },
+  {
+    "sembol": "CANTE.IS",
+    "kisa": "CANTE",
+    "isim": "ÇAN2 TERMİK A.Ş."
+  },
+  {
+    "sembol": "CASA.IS",
+    "kisa": "CASA",
+    "isim": "CASA EMTİA PETROL KİMYEVİ VE TÜREVLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "CATES.IS",
+    "kisa": "CATES",
+    "isim": "Cates Elektrik Uretim Anonim Sirketi"
+  },
+  {
+    "sembol": "CCOLA.IS",
+    "kisa": "CCOLA",
+    "isim": "COCA-COLA İÇECEK A.Ş."
+  },
+  {
+    "sembol": "CELHA.IS",
+    "kisa": "CELHA",
+    "isim": "ÇELİK HALAT VE TEL SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "CEMAS.IS",
+    "kisa": "CEMAS",
+    "isim": "ÇEMAŞ DÖKÜM SANAYİ A.Ş."
+  },
+  {
+    "sembol": "CEMTS.IS",
+    "kisa": "CEMTS",
+    "isim": "ÇEMTAŞ ÇELİK MAKİNA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "CEMZY.IS",
+    "kisa": "CEMZY",
+    "isim": "CEM ZEYTIN ANONIM SIRKETI"
+  },
+  {
+    "sembol": "CEOEM.IS",
+    "kisa": "CEOEM",
+    "isim": "CEO EVENT MEDYA A.Ş."
+  },
+  {
+    "sembol": "CGCAM.IS",
+    "kisa": "CGCAM",
+    "isim": "Cagdas Cam Sanayi ve Ticaret AS"
+  },
+  {
+    "sembol": "CIMSA.IS",
+    "kisa": "CIMSA",
+    "isim": "ÇİMSA ÇİMENTO SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "CLEBI.IS",
+    "kisa": "CLEBI",
+    "isim": "ÇELEBİ HAVA SERVİSİ A.Ş."
+  },
+  {
+    "sembol": "CMBTN.IS",
+    "kisa": "CMBTN",
+    "isim": "ÇİMBETON HAZIRBETON VE PREFABRİK YAPI ELEMANLARI SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "CMENT.IS",
+    "kisa": "CMENT",
+    "isim": "ÇİMENTAŞ İZMİR ÇİMENTO FABRİKASI T.A.Ş."
+  },
+  {
+    "sembol": "CONSE.IS",
+    "kisa": "CONSE",
+    "isim": "CONSUS ENERJİ İŞLETMECİLİĞİ VE HİZMETLERİ A.Ş."
+  },
+  {
+    "sembol": "COSMO.IS",
+    "kisa": "COSMO",
+    "isim": "COSMOS YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "CRDFA.IS",
+    "kisa": "CRDFA",
+    "isim": "CREDITWEST FAKTORİNG A.Ş."
+  },
+  {
+    "sembol": "CRFSA.IS",
+    "kisa": "CRFSA",
+    "isim": "CARREFOURSA CARREFOUR SABANCI TİCARET MERKEZİ A.Ş."
+  },
+  {
+    "sembol": "CUSAN.IS",
+    "kisa": "CUSAN",
+    "isim": "ÇUHADAROĞLU METAL SANAYİ VE PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "CVKMD.IS",
+    "kisa": "CVKMD",
+    "isim": "CVK MADEN İŞLETMELERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "CWENE.IS",
+    "kisa": "CWENE",
+    "isim": "CW ENERJİ MÜHENDİSLİK TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "DAGI.IS",
+    "kisa": "DAGI",
+    "isim": "DAGİ GİYİM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DAPGM.IS",
+    "kisa": "DAPGM",
+    "isim": "DAP GAYRİMENKUL GELİŞTİRME A.Ş."
+  },
+  {
+    "sembol": "DARDL.IS",
+    "kisa": "DARDL",
+    "isim": "DARDANEL ÖNENTAŞ GIDA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "DCTTR.IS",
+    "kisa": "DCTTR",
+    "isim": "DCT Trading Dis Ticaret Anonim Sirketi"
+  },
+  {
+    "sembol": "DENGE.IS",
+    "kisa": "DENGE",
+    "isim": "DENGE YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "DERHL.IS",
+    "kisa": "DERHL",
+    "isim": "DERLÜKS YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "DERIM.IS",
+    "kisa": "DERIM",
+    "isim": "DERİMOD KONFEKSİYON AYAKKABI DERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DESA.IS",
+    "kisa": "DESA",
+    "isim": "DESA DERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DESPC.IS",
+    "kisa": "DESPC",
+    "isim": "DESPEC BİLGİSAYAR PAZARLAMA VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DEVA.IS",
+    "kisa": "DEVA",
+    "isim": "DEVA HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "DGATE.IS",
+    "kisa": "DGATE",
+    "isim": "DATAGATE BİLGİSAYAR MALZEMELERİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "DGNMO.IS",
+    "kisa": "DGNMO",
+    "isim": "DOĞANLAR MOBİLYA GRUBU İMALAT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DIRIT.IS",
+    "kisa": "DIRIT",
+    "isim": "DİRİTEKS DİRİLİŞ TEKSTİL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DITAS.IS",
+    "kisa": "DITAS",
+    "isim": "DİTAŞ DOĞAN YEDEK PARÇA İMALAT VE TEKNİK A.Ş."
+  },
+  {
+    "sembol": "DMLKT.IS",
+    "kisa": "DMLKT",
+    "isim": "Emlak Konut Gayrimenkul Yatirim Ortakligi A.S. 0 % Certificates 2025-31.12.2199"
+  },
+  {
+    "sembol": "DMRGD.IS",
+    "kisa": "DMRGD",
+    "isim": "DMR Unlu Mamuller Uretim Gida Toptan Perakende Ihracat A.S."
+  },
+  {
+    "sembol": "DMSAS.IS",
+    "kisa": "DMSAS",
+    "isim": "DEMİSAŞ DÖKÜM EMAYE MAMÜLLERİ SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "DNISI.IS",
+    "kisa": "DNISI",
+    "isim": "DİNAMİK ISI MAKİNA YALITIM MALZEMELERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DOAS.IS",
+    "kisa": "DOAS",
+    "isim": "DOĞUŞ OTOMOTİV SERVİS VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DOCO.IS",
+    "kisa": "DOCO",
+    "isim": "DO & CO AKTIENGESELLSCHAFT"
+  },
+  {
+    "sembol": "DOFER.IS",
+    "kisa": "DOFER",
+    "isim": "Dofer Yapi Maizemeleri Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "DOFRB.IS",
+    "kisa": "DOFRB",
+    "isim": "DOF Robotik Sanayi Anonim Sirketi"
+  },
+  {
+    "sembol": "DOGUB.IS",
+    "kisa": "DOGUB",
+    "isim": "DOĞUSAN BORU SANAYİİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DOHOL.IS",
+    "kisa": "DOHOL",
+    "isim": "DOĞAN ŞİRKETLER GRUBU HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "DOKTA.IS",
+    "kisa": "DOKTA",
+    "isim": "DÖKTAŞ DÖKÜMCÜLÜK TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "DSTKF.IS",
+    "kisa": "DSTKF",
+    "isim": "DESTEK FAKTORİNG A.Ş."
+  },
+  {
+    "sembol": "DUNYH.IS",
+    "kisa": "DUNYH",
+    "isim": "Dunya Holding Anonim Sirketi"
+  },
+  {
+    "sembol": "DURDO.IS",
+    "kisa": "DURDO",
+    "isim": "DURAN DOĞAN BASIM VE AMBALAJ SANAYİ A.Ş."
+  },
+  {
+    "sembol": "DURKN.IS",
+    "kisa": "DURKN",
+    "isim": "Durukan Sekerleme Sanayi ve Ticaret AS"
+  },
+  {
+    "sembol": "DYOBY.IS",
+    "kisa": "DYOBY",
+    "isim": "DYO BOYA FABRİKALARI SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "DZGYO.IS",
+    "kisa": "DZGYO",
+    "isim": "DENİZ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "EBEBK.IS",
+    "kisa": "EBEBK",
+    "isim": "EBEBEK MAGAZACILIK ANONIM SIRKETI"
+  },
+  {
+    "sembol": "ECILC.IS",
+    "kisa": "ECILC",
+    "isim": "EİS ECZACIBAŞI İLAÇ SINAİ VE FİNANSAL YATIRIMLAR SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ECOGR.IS",
+    "kisa": "ECOGR",
+    "isim": "Ecogreen Enerji Holding A.S."
+  },
+  {
+    "sembol": "ECZYT.IS",
+    "kisa": "ECZYT",
+    "isim": "ECZACIBAŞI YATIRIM HOLDİNG ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "EDATA.IS",
+    "kisa": "EDATA",
+    "isim": "E-DATA TEKNOLOJİ PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "EDIP.IS",
+    "kisa": "EDIP",
+    "isim": "EDİP GAYRİMENKUL YATIRIM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EFOR.IS",
+    "kisa": "EFOR",
+    "isim": "Efor Yatirim Sanayi Ticaret A.S."
+  },
+  {
+    "sembol": "EGEEN.IS",
+    "kisa": "EGEEN",
+    "isim": "EGE ENDÜSTRİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EGEGY.IS",
+    "kisa": "EGEGY",
+    "isim": "Egeyapi Avrupa Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "EGEPO.IS",
+    "kisa": "EGEPO",
+    "isim": "NASMED ÖZEL SAĞLIK HİZMETLERİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "EGGUB.IS",
+    "kisa": "EGGUB",
+    "isim": "EGE GÜBRE SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "EGPRO.IS",
+    "kisa": "EGPRO",
+    "isim": "EGE PROFİL TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "EGSER.IS",
+    "kisa": "EGSER",
+    "isim": "EGE SERAMİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EKIZ.IS",
+    "kisa": "EKIZ",
+    "isim": "EKİZ KİMYA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EKOS.IS",
+    "kisa": "EKOS",
+    "isim": "Ekos Teknoloji ve Elektrik AS"
+  },
+  {
+    "sembol": "EKSUN.IS",
+    "kisa": "EKSUN",
+    "isim": "EKSUN GIDA TARIM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ELITE.IS",
+    "kisa": "ELITE",
+    "isim": "ELİTE NATUREL ORGANİK GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EMKEL.IS",
+    "kisa": "EMKEL",
+    "isim": "EMEK ELEKTRİK ENDÜSTRİSİ A.Ş."
+  },
+  {
+    "sembol": "EMNIS.IS",
+    "kisa": "EMNIS",
+    "isim": "EMİNİŞ AMBALAJ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EMPAE.IS",
+    "kisa": "EMPAE",
+    "isim": "Empa Elektronik Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "ENDAE.IS",
+    "kisa": "ENDAE",
+    "isim": "Enda Enerji Holding Anonim Sirketi"
+  },
+  {
+    "sembol": "ENERY.IS",
+    "kisa": "ENERY",
+    "isim": "Enerya Enerji A.S."
+  },
+  {
+    "sembol": "ENJSA.IS",
+    "kisa": "ENJSA",
+    "isim": "ENERJİSA ENERJİ A.Ş."
+  },
+  {
+    "sembol": "ENKAI.IS",
+    "kisa": "ENKAI",
+    "isim": "ENKA İNŞAAT VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "ENPRA.IS",
+    "kisa": "ENPRA",
+    "isim": "Enpara Bank A.S."
+  },
+  {
+    "sembol": "ENSRI.IS",
+    "kisa": "ENSRI",
+    "isim": "ENSARİ DERİ GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ENTRA.IS",
+    "kisa": "ENTRA",
+    "isim": "IC Enterra Yenilenebilir Enerji AS"
+  },
+  {
+    "sembol": "EPLAS.IS",
+    "kisa": "EPLAS",
+    "isim": "EGEPLAST EGE PLASTİK TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "ERBOS.IS",
+    "kisa": "ERBOS",
+    "isim": "ERBOSAN ERCİYAS BORU SANAYİİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ERCB.IS",
+    "kisa": "ERCB",
+    "isim": "ERCİYAS ÇELİK BORU SANAYİ A.Ş."
+  },
+  {
+    "sembol": "EREGL.IS",
+    "kisa": "EREGL",
+    "isim": "EREĞLİ DEMİR VE ÇELİK FABRİKALARI T.A.Ş."
+  },
+  {
+    "sembol": "ERSU.IS",
+    "kisa": "ERSU",
+    "isim": "ERSU MEYVE VE GIDA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "ESCAR.IS",
+    "kisa": "ESCAR",
+    "isim": "ESCAR FİLO KİRALAMA HİZMETLERİ A.Ş."
+  },
+  {
+    "sembol": "ESCOM.IS",
+    "kisa": "ESCOM",
+    "isim": "ESCORT TEKNOLOJİ YATIRIM A.Ş."
+  },
+  {
+    "sembol": "ESEN.IS",
+    "kisa": "ESEN",
+    "isim": "ESENBOĞA ELEKTRİK ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "ETILR.IS",
+    "kisa": "ETILR",
+    "isim": "ETİLER GIDA VE TİCARİ YATIRIMLAR SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ETYAT.IS",
+    "kisa": "ETYAT",
+    "isim": "EURO TREND YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "EUHOL.IS",
+    "kisa": "EUHOL",
+    "isim": "EURO YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "EUKYO.IS",
+    "kisa": "EUKYO",
+    "isim": "EURO KAPİTAL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "EUPWR.IS",
+    "kisa": "EUPWR",
+    "isim": "EUROPOWER ENERJİ VE OTOMASYON TEKNOLOJİLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "EUREN.IS",
+    "kisa": "EUREN",
+    "isim": "EUROPEN ENDÜSTRİ İNŞAAT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "EUYO.IS",
+    "kisa": "EUYO",
+    "isim": "EURO MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "FADE.IS",
+    "kisa": "FADE",
+    "isim": "FADE GIDA YATIRIM SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "FENER.IS",
+    "kisa": "FENER",
+    "isim": "FENERBAHÇE FUTBOL A.Ş."
+  },
+  {
+    "sembol": "FLAP.IS",
+    "kisa": "FLAP",
+    "isim": "FLAP KONGRE TOPLANTI HİZMETLERİ OTOMOTİV VE TURİZM A.Ş."
+  },
+  {
+    "sembol": "FMIZP.IS",
+    "kisa": "FMIZP",
+    "isim": "FEDERAL-MOGUL İZMİT PİSTON VE PİM ÜRETİM TESİSLERİ A.Ş."
+  },
+  {
+    "sembol": "FONET.IS",
+    "kisa": "FONET",
+    "isim": "FONET BİLGİ TEKNOLOJİLERİ A.Ş."
+  },
+  {
+    "sembol": "FORMT.IS",
+    "kisa": "FORMT",
+    "isim": "FORMET METAL VE CAM SANAYİ A.Ş."
+  },
+  {
+    "sembol": "FORTE.IS",
+    "kisa": "FORTE",
+    "isim": "FORTE BILGI ILETISIM TEKNOLOJILERI VE SAVUNMA SANAYI A.S."
+  },
+  {
+    "sembol": "FRIGO.IS",
+    "kisa": "FRIGO",
+    "isim": "FRİGO-PAK GIDA MADDELERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "FRMPL.IS",
+    "kisa": "FRMPL",
+    "isim": "Formul Plastik Ve Metal Sanayi AS"
+  },
+  {
+    "sembol": "FROTO.IS",
+    "kisa": "FROTO",
+    "isim": "FORD OTOMOTİV SANAYİ A.Ş."
+  },
+  {
+    "sembol": "FZLGY.IS",
+    "kisa": "FZLGY",
+    "isim": "FUZUL GAYRIMENKUL YATIRIM ORTAKLIGI A.S."
+  },
+  {
+    "sembol": "GARAN.IS",
+    "kisa": "GARAN",
+    "isim": "TÜRKİYE GARANTİ BANKASI A.Ş."
+  },
+  {
+    "sembol": "GARFA.IS",
+    "kisa": "GARFA",
+    "isim": "GARANTİ FAKTORİNG A.Ş."
+  },
+  {
+    "sembol": "GATEG.IS",
+    "kisa": "GATEG",
+    "isim": "Gate Group Teknoloji Medya Ve Siber Guvenlik Hizmetleri A.S."
+  },
+  {
+    "sembol": "GEDIK.IS",
+    "kisa": "GEDIK",
+    "isim": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "GEDZA.IS",
+    "kisa": "GEDZA",
+    "isim": "GEDİZ AMBALAJ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GENIL.IS",
+    "kisa": "GENIL",
+    "isim": "GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GENKM.IS",
+    "kisa": "GENKM",
+    "isim": "Gentas Kimya Sanayi ve Ticaret Pazarlama"
+  },
+  {
+    "sembol": "GENTS.IS",
+    "kisa": "GENTS",
+    "isim": "GENTAŞ DEKORATİF YÜZEYLER SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GEREL.IS",
+    "kisa": "GEREL",
+    "isim": "GERSAN ELEKTRİK TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "GESAN.IS",
+    "kisa": "GESAN",
+    "isim": "GİRİŞİM ELEKTRİK SANAYİ TAAHHÜT VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GIPTA.IS",
+    "kisa": "GIPTA",
+    "isim": "Gipta Ofis Kirtasiye ve Promosyon Urunleri Imalat Sanayi A.S."
+  },
+  {
+    "sembol": "GLBMD.IS",
+    "kisa": "GLBMD",
+    "isim": "GLOBAL MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "GLCVY.IS",
+    "kisa": "GLCVY",
+    "isim": "GELECEK VARLIK YÖNETİMİ A.Ş."
+  },
+  {
+    "sembol": "GLRMK.IS",
+    "kisa": "GLRMK",
+    "isim": "Gulermak Agir Sanayi Insaat Ve Taahhut A.S."
+  },
+  {
+    "sembol": "GLRYH.IS",
+    "kisa": "GLRYH",
+    "isim": "GÜLER YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "GLYHO.IS",
+    "kisa": "GLYHO",
+    "isim": "GLOBAL YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "GMTAS.IS",
+    "kisa": "GMTAS",
+    "isim": "GİMAT MAĞAZACILIK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GOKNR.IS",
+    "kisa": "GOKNR",
+    "isim": "GÖKNUR GIDA MADDELERİ ENERJİ İMALAT İTHALAT İHRACAT TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "GOLTS.IS",
+    "kisa": "GOLTS",
+    "isim": "GÖLTAŞ GÖLLER BÖLGESİ ÇİMENTO SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GOODY.IS",
+    "kisa": "GOODY",
+    "isim": "GOODYEAR LASTİKLERİ T.A.Ş."
+  },
+  {
+    "sembol": "GOZDE.IS",
+    "kisa": "GOZDE",
+    "isim": "GÖZDE GİRİŞİM SERMAYESİ YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "GRNYO.IS",
+    "kisa": "GRNYO",
+    "isim": "GARANTİ YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "GRSEL.IS",
+    "kisa": "GRSEL",
+    "isim": "GÜR-SEL TURİZM TAŞIMACILIK VE SERVİS TİCARET A.Ş."
+  },
+  {
+    "sembol": "GRTHO.IS",
+    "kisa": "GRTHO",
+    "isim": "Grainturk Holding A.S."
+  },
+  {
+    "sembol": "GSDDE.IS",
+    "kisa": "GSDDE",
+    "isim": "GSD DENİZCİLİK GAYRİMENKUL İNŞAAT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "GSDHO.IS",
+    "kisa": "GSDHO",
+    "isim": "GSD HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "GSRAY.IS",
+    "kisa": "GSRAY",
+    "isim": "GALATASARAY SPORTİF SINAİ VE TİCARİ YATIRIMLAR A.Ş."
+  },
+  {
+    "sembol": "GUBRF.IS",
+    "kisa": "GUBRF",
+    "isim": "GÜBRE FABRİKALARI T.A.Ş."
+  },
+  {
+    "sembol": "GUNDG.IS",
+    "kisa": "GUNDG",
+    "isim": "Gundogdu Gida Sut Urunleri Sanayi Ve Dis Ticaret AS"
+  },
+  {
+    "sembol": "GWIND.IS",
+    "kisa": "GWIND",
+    "isim": "GALATA WIND ENERJİ A.Ş."
+  },
+  {
+    "sembol": "GZNMI.IS",
+    "kisa": "GZNMI",
+    "isim": "GEZİNOMİ SEYAHAT TURİZM TİCARET A.Ş."
+  },
+  {
+    "sembol": "HALKB.IS",
+    "kisa": "HALKB",
+    "isim": "TÜRKİYE HALK BANKASI A.Ş."
+  },
+  {
+    "sembol": "HATEK.IS",
+    "kisa": "HATEK",
+    "isim": "HATEKS HATAY TEKSTİL İŞLETMELERİ A.Ş."
+  },
+  {
+    "sembol": "HATSN.IS",
+    "kisa": "HATSN",
+    "isim": "Hat-San Gemi Insaa Bakim Onarim Deniz Nakliyat Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "HDFGS.IS",
+    "kisa": "HDFGS",
+    "isim": "HEDEF GİRİŞİM SERMAYESİ YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "HEDEF.IS",
+    "kisa": "HEDEF",
+    "isim": "HEDEF HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "HEKTS.IS",
+    "kisa": "HEKTS",
+    "isim": "HEKTAŞ TİCARET T.A.Ş."
+  },
+  {
+    "sembol": "HKTM.IS",
+    "kisa": "HKTM",
+    "isim": "HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "HOROZ.IS",
+    "kisa": "HOROZ",
+    "isim": "Horoz Lojistik Kargo Hizmetleri Ve Ticaret AS"
+  },
+  {
+    "sembol": "HRKET.IS",
+    "kisa": "HRKET",
+    "isim": "Hareket Proje Tasimaciligi ve Yuk Muhendisligi AS"
+  },
+  {
+    "sembol": "HTTBT.IS",
+    "kisa": "HTTBT",
+    "isim": "HİTİT BİLGİSAYAR HİZMETLERİ A.Ş."
+  },
+  {
+    "sembol": "HUBVC.IS",
+    "kisa": "HUBVC",
+    "isim": "HUB GİRİŞİM SERMAYESİ YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "HUNER.IS",
+    "kisa": "HUNER",
+    "isim": "HUN YENİLENEBİLİR ENERJİ ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "HURGZ.IS",
+    "kisa": "HURGZ",
+    "isim": "HÜRRİYET GAZETECİLİK VE MATBAACILIK A.Ş."
+  },
+  {
+    "sembol": "ICBCT.IS",
+    "kisa": "ICBCT",
+    "isim": "ICBC TURKEY BANK A.Ş."
+  },
+  {
+    "sembol": "ICUGS.IS",
+    "kisa": "ICUGS",
+    "isim": "ICU Girisim Sermayesi Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "IEYHO.IS",
+    "kisa": "IEYHO",
+    "isim": "IŞIKLAR ENERJİ VE YAPI HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "IHAAS.IS",
+    "kisa": "IHAAS",
+    "isim": "İHLAS HABER AJANSI A.Ş."
+  },
+  {
+    "sembol": "IHEVA.IS",
+    "kisa": "IHEVA",
+    "isim": "İHLAS EV ALETLERİ İMALAT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "IHGZT.IS",
+    "kisa": "IHGZT",
+    "isim": "İHLAS GAZETECİLİK A.Ş."
+  },
+  {
+    "sembol": "IHLAS.IS",
+    "kisa": "IHLAS",
+    "isim": "İHLAS HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "IHLGM.IS",
+    "kisa": "IHLGM",
+    "isim": "İHLAS GAYRİMENKUL PROJE GELİŞTİRME VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "IHYAY.IS",
+    "kisa": "IHYAY",
+    "isim": "İHLAS YAYIN HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "IMASM.IS",
+    "kisa": "IMASM",
+    "isim": "İMAŞ MAKİNA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "INDES.IS",
+    "kisa": "INDES",
+    "isim": "İNDEKS BİLGİSAYAR SİSTEMLERİ MÜHENDİSLİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "INFO.IS",
+    "kisa": "INFO",
+    "isim": "İNFO YATIRIM MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "INGRM.IS",
+    "kisa": "INGRM",
+    "isim": "INGRAM MİCRO BİLİŞİM SİSTEMLERİ A.Ş."
+  },
+  {
+    "sembol": "INTEK.IS",
+    "kisa": "INTEK",
+    "isim": "Innosa Teknoloji Anonim Sirketi"
+  },
+  {
+    "sembol": "INTEM.IS",
+    "kisa": "INTEM",
+    "isim": "İNTEMA İNŞAAT VE TESİSAT MALZEMELERİ YATIRIM VE PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "INVEO.IS",
+    "kisa": "INVEO",
+    "isim": "INVEO YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "INVES.IS",
+    "kisa": "INVES",
+    "isim": "INVESTCO HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "ISBIR.IS",
+    "kisa": "ISBIR",
+    "isim": "İŞBİR HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "ISBTR.IS",
+    "kisa": "ISBTR",
+    "isim": "TÜRKİYE İŞ BANKASI A.Ş."
+  },
+  {
+    "sembol": "ISCTR.IS",
+    "kisa": "ISCTR",
+    "isim": "TÜRKİYE İŞ BANKASI A.Ş."
+  },
+  {
+    "sembol": "ISDMR.IS",
+    "kisa": "ISDMR",
+    "isim": "İSKENDERUN DEMİR VE ÇELİK A.Ş."
+  },
+  {
+    "sembol": "ISFIN.IS",
+    "kisa": "ISFIN",
+    "isim": "İŞ FİNANSAL KİRALAMA A.Ş."
+  },
+  {
+    "sembol": "ISKPL.IS",
+    "kisa": "ISKPL",
+    "isim": "IŞIK PLASTİK SANAYİ VE DIŞ TİCARET PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "ISKUR.IS",
+    "kisa": "ISKUR",
+    "isim": "TÜRKİYE İŞ BANKASI A.Ş."
+  },
+  {
+    "sembol": "ISMEN.IS",
+    "kisa": "ISMEN",
+    "isim": "İŞ YATIRIM MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "ISSEN.IS",
+    "kisa": "ISSEN",
+    "isim": "İŞBİR SENTETİK DOKUMA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "IZENR.IS",
+    "kisa": "IZENR",
+    "isim": "Izdemir Enerji Elektrik Uretim A.S."
+  },
+  {
+    "sembol": "IZFAS.IS",
+    "kisa": "IZFAS",
+    "isim": "İZMİR FIRÇA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "IZINV.IS",
+    "kisa": "IZINV",
+    "isim": "İZ YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "IZMDC.IS",
+    "kisa": "IZMDC",
+    "isim": "İZMİR DEMİR ÇELİK SANAYİ A.Ş."
+  },
+  {
+    "sembol": "JANTS.IS",
+    "kisa": "JANTS",
+    "isim": "JANTSA JANT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KAPLM.IS",
+    "kisa": "KAPLM",
+    "isim": "KAPLAMİN AMBALAJ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KAREL.IS",
+    "kisa": "KAREL",
+    "isim": "KAREL ELEKTRONİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KARSN.IS",
+    "kisa": "KARSN",
+    "isim": "KARSAN OTOMOTİV SANAYİİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KARTN.IS",
+    "kisa": "KARTN",
+    "isim": "KARTONSAN KARTON SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KATMR.IS",
+    "kisa": "KATMR",
+    "isim": "KATMERCİLER ARAÇ ÜSTÜ EKİPMAN SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KAYSE.IS",
+    "kisa": "KAYSE",
+    "isim": "KAYSERİ ŞEKER FABRİKASI A.Ş."
+  },
+  {
+    "sembol": "KBORU.IS",
+    "kisa": "KBORU",
+    "isim": "Kuzey Boru A.S."
+  },
+  {
+    "sembol": "KCAER.IS",
+    "kisa": "KCAER",
+    "isim": "KOCAER ÇELİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KCHOL.IS",
+    "kisa": "KCHOL",
+    "isim": "KOÇ HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "KENT.IS",
+    "kisa": "KENT",
+    "isim": "KENT GIDA MADDELERİ SANAYİİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KERVN.IS",
+    "kisa": "KERVN",
+    "isim": "KERVANSARAY YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "KFEIN.IS",
+    "kisa": "KFEIN",
+    "isim": "KAFEİN YAZILIM HİZMETLERİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "KIMMR.IS",
+    "kisa": "KIMMR",
+    "isim": "ERSAN ALIŞVERİŞ HİZMETLERİ VE GIDA SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "KLKIM.IS",
+    "kisa": "KLKIM",
+    "isim": "KALEKİM KİMYEVİ MADDELER SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KLMSN.IS",
+    "kisa": "KLMSN",
+    "isim": "KLİMASAN KLİMA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KLNMA.IS",
+    "kisa": "KLNMA",
+    "isim": "TÜRKİYE KALKINMA VE YATIRIM BANKASI A.Ş."
+  },
+  {
+    "sembol": "KLRHO.IS",
+    "kisa": "KLRHO",
+    "isim": "KİLER HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "KLSER.IS",
+    "kisa": "KLSER",
+    "isim": "Kaleseramik Canakkale Kalebodur Seramik A.S."
+  },
+  {
+    "sembol": "KLSYN.IS",
+    "kisa": "KLSYN",
+    "isim": "KOLEKSİYON MOBİLYA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "KLYPV.IS",
+    "kisa": "KLYPV",
+    "isim": "Kalyon Gunes Teknolojileri Uretim Anonim Sirketi"
+  },
+  {
+    "sembol": "KMPUR.IS",
+    "kisa": "KMPUR",
+    "isim": "KİMTEKS POLİÜRETAN SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KNFRT.IS",
+    "kisa": "KNFRT",
+    "isim": "KONFRUT GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KOCMT.IS",
+    "kisa": "KOCMT",
+    "isim": "Koc Metalurji AS"
+  },
+  {
+    "sembol": "KONKA.IS",
+    "kisa": "KONKA",
+    "isim": "KONYA KAĞIT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KONTR.IS",
+    "kisa": "KONTR",
+    "isim": "KONTROLMATİK TEKNOLOJİ ENERJİ VE MÜHENDİSLİK A.Ş."
+  },
+  {
+    "sembol": "KONYA.IS",
+    "kisa": "KONYA",
+    "isim": "KONYA ÇİMENTO SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "KOPOL.IS",
+    "kisa": "KOPOL",
+    "isim": "KOZA POLYESTER SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KORDS.IS",
+    "kisa": "KORDS",
+    "isim": "KORDSA TEKNİK TEKSTİL A.Ş."
+  },
+  {
+    "sembol": "KOTON.IS",
+    "kisa": "KOTON",
+    "isim": "KOTON MAĞAZACILIK TEKSTİL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRDMA.IS",
+    "kisa": "KRDMA",
+    "isim": "KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRDMB.IS",
+    "kisa": "KRDMB",
+    "isim": "KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRDMD.IS",
+    "kisa": "KRDMD",
+    "isim": "KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRONT.IS",
+    "kisa": "KRONT",
+    "isim": "KRON TELEKOMÜNİKASYON HİZMETLERİ A.Ş."
+  },
+  {
+    "sembol": "KRPLS.IS",
+    "kisa": "KRPLS",
+    "isim": "KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRSTL.IS",
+    "kisa": "KRSTL",
+    "isim": "KRİSTAL KOLA VE MEŞRUBAT SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRTEK.IS",
+    "kisa": "KRTEK",
+    "isim": "KARSU TEKSTİL SANAYİİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KRVGD.IS",
+    "kisa": "KRVGD",
+    "isim": "KERVAN GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "KSTUR.IS",
+    "kisa": "KSTUR",
+    "isim": "KUŞTUR KUŞADASI TURİZM ENDÜSTRİ A.Ş."
+  },
+  {
+    "sembol": "KTLEV.IS",
+    "kisa": "KTLEV",
+    "isim": "KATILIMEVIM TASARRUF FINANSMAN A.S."
+  },
+  {
+    "sembol": "KTSKR.IS",
+    "kisa": "KTSKR",
+    "isim": "KÜTAHYA ŞEKER FABRİKASI A.Ş."
+  },
+  {
+    "sembol": "KUTPO.IS",
+    "kisa": "KUTPO",
+    "isim": "KÜTAHYA PORSELEN SANAYİ A.Ş."
+  },
+  {
+    "sembol": "KUVVA.IS",
+    "kisa": "KUVVA",
+    "isim": "KUVVA GIDA TİCARET VE SANAYİ YATIRIMLARI A.Ş."
+  },
+  {
+    "sembol": "KZGYO.IS",
+    "kisa": "KZGYO",
+    "isim": "Kuzugrup Gayrimenkul Yatirim Ortakligi AS"
+  },
+  {
+    "sembol": "LIDER.IS",
+    "kisa": "LIDER",
+    "isim": "LDR TURİZM A.Ş."
+  },
+  {
+    "sembol": "LIDFA.IS",
+    "kisa": "LIDFA",
+    "isim": "LİDER FAKTORİNG A.Ş."
+  },
+  {
+    "sembol": "LILAK.IS",
+    "kisa": "LILAK",
+    "isim": "Lila Kagit Sanayi Ve Ticaret Anonim Sirketi"
+  },
+  {
+    "sembol": "LINK.IS",
+    "kisa": "LINK",
+    "isim": "LİNK BİLGİSAYAR SİSTEMLERİ YAZILIMI VE DONANIMI SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "LKMNH.IS",
+    "kisa": "LKMNH",
+    "isim": "LOKMAN HEKİM ENGÜRÜSAĞ SAĞLIK TURİZM EĞİTİM HİZMETLERİ VE İNŞAAT TAAHHÜT A.Ş."
+  },
+  {
+    "sembol": "LMKDC.IS",
+    "kisa": "LMKDC",
+    "isim": "Limak Dogu Anadolu Cimento Sanayi Ve Ticaret AS"
+  },
+  {
+    "sembol": "LOGO.IS",
+    "kisa": "LOGO",
+    "isim": "LOGO YAZILIM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "LRSHO.IS",
+    "kisa": "LRSHO",
+    "isim": "Loras Holding Anonim Sirketi"
+  },
+  {
+    "sembol": "LUKSK.IS",
+    "kisa": "LUKSK",
+    "isim": "LÜKS KADİFE TİCARET VE SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "LXGYO.IS",
+    "kisa": "LXGYO",
+    "isim": "Luxera Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "LYDHO.IS",
+    "kisa": "LYDHO",
+    "isim": "Lydia Holding A.S."
+  },
+  {
+    "sembol": "LYDYE.IS",
+    "kisa": "LYDYE",
+    "isim": "Lydia Yesil Enerji kaynaklari A.S."
+  },
+  {
+    "sembol": "MAALT.IS",
+    "kisa": "MAALT",
+    "isim": "MARMARİS ALTINYUNUS TURİSTİK TESİSLER A.Ş."
+  },
+  {
+    "sembol": "MACKO.IS",
+    "kisa": "MACKO",
+    "isim": "MACKOLİK İNTERNET HİZMETLERİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "MAGEN.IS",
+    "kisa": "MAGEN",
+    "isim": "MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MAKIM.IS",
+    "kisa": "MAKIM",
+    "isim": "MAKİM MAKİNA TEKNOLOJİLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MAKTK.IS",
+    "kisa": "MAKTK",
+    "isim": "MAKİNA TAKIM ENDÜSTRİSİ A.Ş."
+  },
+  {
+    "sembol": "MANAS.IS",
+    "kisa": "MANAS",
+    "isim": "MANAS ENERJİ YÖNETİMİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MARBL.IS",
+    "kisa": "MARBL",
+    "isim": "Tureks Turunc Madencilik Ic ve Dis Ticaret A.S."
+  },
+  {
+    "sembol": "MARKA.IS",
+    "kisa": "MARKA",
+    "isim": "MARKA YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "MARMR.IS",
+    "kisa": "MARMR",
+    "isim": "Marmara Holding AS"
+  },
+  {
+    "sembol": "MARTI.IS",
+    "kisa": "MARTI",
+    "isim": "MARTI OTEL İŞLETMELERİ A.Ş."
+  },
+  {
+    "sembol": "MAVI.IS",
+    "kisa": "MAVI",
+    "isim": "MAVİ GİYİM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MCARD.IS",
+    "kisa": "MCARD",
+    "isim": "Metropal Kurumsal Hizmetler A.S."
+  },
+  {
+    "sembol": "MEDTR.IS",
+    "kisa": "MEDTR",
+    "isim": "MEDİTERA TIBBİ MALZEME SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MEGAP.IS",
+    "kisa": "MEGAP",
+    "isim": "MEGA POLİETİLEN KÖPÜK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MEGMT.IS",
+    "kisa": "MEGMT",
+    "isim": "Mega Metal Sanayi Ve Ticaret A.S."
+  },
+  {
+    "sembol": "MEKAG.IS",
+    "kisa": "MEKAG",
+    "isim": "Meka Global Makine Imalat Sanayi Ve Ticaret A.S."
+  },
+  {
+    "sembol": "MEPET.IS",
+    "kisa": "MEPET",
+    "isim": "MEPET METRO PETROL VE TESİSLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "MERCN.IS",
+    "kisa": "MERCN",
+    "isim": "MERCAN KİMYA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MERIT.IS",
+    "kisa": "MERIT",
+    "isim": "MERİT TURİZM YATIRIM VE İŞLETME A.Ş."
+  },
+  {
+    "sembol": "MERKO.IS",
+    "kisa": "MERKO",
+    "isim": "MERKO GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "METRO.IS",
+    "kisa": "METRO",
+    "isim": "METRO TİCARİ VE MALİ YATIRIMLAR HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "MEYSU.IS",
+    "kisa": "MEYSU",
+    "isim": "Meysu Gida Sanayi Ve Ticaret A.S."
+  },
+  {
+    "sembol": "MGROS.IS",
+    "kisa": "MGROS",
+    "isim": "MİGROS TİCARET A.Ş."
+  },
+  {
+    "sembol": "MHRGY.IS",
+    "kisa": "MHRGY",
+    "isim": "MHR Gayrimenkul Yatirim Ortakligi Anonim Sirketi"
+  },
+  {
+    "sembol": "MIATK.IS",
+    "kisa": "MIATK",
+    "isim": "MİA TEKNOLOJİ A.Ş."
+  },
+  {
+    "sembol": "MMCAS.IS",
+    "kisa": "MMCAS",
+    "isim": "MMC SANAYİ VE TİCARİ YATIRIMLAR A.Ş."
+  },
+  {
+    "sembol": "MNDRS.IS",
+    "kisa": "MNDRS",
+    "isim": "MENDERES TEKSTİL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MNDTR.IS",
+    "kisa": "MNDTR",
+    "isim": "MONDİ TURKEY OLUKLU MUKAVVA KAĞIT VE AMBALAJ SANAYİ A.Ş."
+  },
+  {
+    "sembol": "MOBTL.IS",
+    "kisa": "MOBTL",
+    "isim": "MOBİLTEL İLETİŞİM HİZMETLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "MOGAN.IS",
+    "kisa": "MOGAN",
+    "isim": "Mogan Enerji Yatirim Holding"
+  },
+  {
+    "sembol": "MOPAS.IS",
+    "kisa": "MOPAS",
+    "isim": "Mopas Marketcilik Gida Sanayi Ve Ticaret A.S."
+  },
+  {
+    "sembol": "MPARK.IS",
+    "kisa": "MPARK",
+    "isim": "MLP SAĞLIK HİZMETLERİ A.Ş."
+  },
+  {
+    "sembol": "MRSHL.IS",
+    "kisa": "MRSHL",
+    "isim": "MARSHALL BOYA VE VERNİK SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "MTRKS.IS",
+    "kisa": "MTRKS",
+    "isim": "MATRİKS FİNANSAL TEKNOLOJİLER A.Ş."
+  },
+  {
+    "sembol": "MTRYO.IS",
+    "kisa": "MTRYO",
+    "isim": "METRO YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "MZHLD.IS",
+    "kisa": "MZHLD",
+    "isim": "MAZHAR ZORLU HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "NATEN.IS",
+    "kisa": "NATEN",
+    "isim": "NATUREL YENİLENEBİLİR ENERJİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "NETAS.IS",
+    "kisa": "NETAS",
+    "isim": "NETAŞ TELEKOMÜNİKASYON A.Ş."
+  },
+  {
+    "sembol": "NETCD.IS",
+    "kisa": "NETCD",
+    "isim": "Netcad Yazilim A.S."
+  },
+  {
+    "sembol": "NIBAS.IS",
+    "kisa": "NIBAS",
+    "isim": "NİĞBAŞ NİĞDE BETON SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "NTGAZ.IS",
+    "kisa": "NTGAZ",
+    "isim": "NATURELGAZ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "NTHOL.IS",
+    "kisa": "NTHOL",
+    "isim": "NET HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "NUHCM.IS",
+    "kisa": "NUHCM",
+    "isim": "NUH ÇİMENTO SANAYİ A.Ş."
+  },
+  {
+    "sembol": "OBAMS.IS",
+    "kisa": "OBAMS",
+    "isim": "Oba Makarnacilik Sanayi Ve Ticaret A. S."
+  },
+  {
+    "sembol": "OBASE.IS",
+    "kisa": "OBASE",
+    "isim": "OBASE BİLGİSAYAR VE DANIŞMANLIK HİZMETLERİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "ODAS.IS",
+    "kisa": "ODAS",
+    "isim": "ODAŞ ELEKTRİK ÜRETİM SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "ODINE.IS",
+    "kisa": "ODINE",
+    "isim": "Odine Solutions Teknoloji Ticaret ve Sanayi AS"
+  },
+  {
+    "sembol": "OFSYM.IS",
+    "kisa": "OFSYM",
+    "isim": "Ofis Yem Gida Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "ONCSM.IS",
+    "kisa": "ONCSM",
+    "isim": "ONCOSEM ONKOLOJİK SİSTEMLER SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ONRYT.IS",
+    "kisa": "ONRYT",
+    "isim": "Onur Yuksek Teknoloji AS"
+  },
+  {
+    "sembol": "ORCAY.IS",
+    "kisa": "ORCAY",
+    "isim": "ORÇAY ORTAKÖY ÇAY SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ORGE.IS",
+    "kisa": "ORGE",
+    "isim": "ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş."
+  },
+  {
+    "sembol": "ORMA.IS",
+    "kisa": "ORMA",
+    "isim": "ORMA ORMAN MAHSULLERİ İNTEGRE SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "OSMEN.IS",
+    "kisa": "OSMEN",
+    "isim": "OSMANLI YATIRIM MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "OSTIM.IS",
+    "kisa": "OSTIM",
+    "isim": "OSTİM ENDÜSTRİYEL YATIRIMLAR VE İŞLETME A.Ş."
+  },
+  {
+    "sembol": "OTKAR.IS",
+    "kisa": "OTKAR",
+    "isim": "OTOKAR OTOMOTİV VE SAVUNMA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "OTTO.IS",
+    "kisa": "OTTO",
+    "isim": "OTTO HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "OYAKC.IS",
+    "kisa": "OYAKC",
+    "isim": "OYAK ÇİMENTO FABRİKALARI A.Ş."
+  },
+  {
+    "sembol": "OYAYO.IS",
+    "kisa": "OYAYO",
+    "isim": "OYAK YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "OYLUM.IS",
+    "kisa": "OYLUM",
+    "isim": "OYLUM SINAİ YATIRIMLAR A.Ş."
+  },
+  {
+    "sembol": "OYYAT.IS",
+    "kisa": "OYYAT",
+    "isim": "OYAK YATIRIM MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "OZATD.IS",
+    "kisa": "OZATD",
+    "isim": "OZATA DENIZCILIK SANAYI VE TICARET AS"
+  },
+  {
+    "sembol": "OZRDN.IS",
+    "kisa": "OZRDN",
+    "isim": "ÖZERDEN PLASTİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "OZSUB.IS",
+    "kisa": "OZSUB",
+    "isim": "ÖZSU BALIK ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "OZYSR.IS",
+    "kisa": "OZYSR",
+    "isim": "Ozyasar Tel ve Galvanizleme Sanayi Anonim Sirketi"
+  },
+  {
+    "sembol": "PAHOL.IS",
+    "kisa": "PAHOL",
+    "isim": "PASIFIK HOLDING A.S"
+  },
+  {
+    "sembol": "PAMEL.IS",
+    "kisa": "PAMEL",
+    "isim": "PAMEL YENİLENEBİLİR ELEKTRİK ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "PAPIL.IS",
+    "kisa": "PAPIL",
+    "isim": "PAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PARSN.IS",
+    "kisa": "PARSN",
+    "isim": "PARSAN MAKİNA PARÇALARI SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "PASEU.IS",
+    "kisa": "PASEU",
+    "isim": "Pasifik Eurasia Lojistik dis Ticaret AS"
+  },
+  {
+    "sembol": "PATEK.IS",
+    "kisa": "PATEK",
+    "isim": "Pasifik Teknoloji AS"
+  },
+  {
+    "sembol": "PCILT.IS",
+    "kisa": "PCILT",
+    "isim": "PC İLETİŞİM VE MEDYA HİZMETLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "PENGD.IS",
+    "kisa": "PENGD",
+    "isim": "PENGUEN GIDA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "PENTA.IS",
+    "kisa": "PENTA",
+    "isim": "PENTA TEKNOLOJİ ÜRÜNLERİ DAĞITIM TİCARET A.Ş."
+  },
+  {
+    "sembol": "PETKM.IS",
+    "kisa": "PETKM",
+    "isim": "PETKİM PETROKİMYA HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "PETUN.IS",
+    "kisa": "PETUN",
+    "isim": "PINAR ENTEGRE ET VE UN SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "PGSUS.IS",
+    "kisa": "PGSUS",
+    "isim": "PEGASUS HAVA TAŞIMACILIĞI A.Ş."
+  },
+  {
+    "sembol": "PINSU.IS",
+    "kisa": "PINSU",
+    "isim": "PINAR SU VE İÇECEK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PKART.IS",
+    "kisa": "PKART",
+    "isim": "PLASTİKKART AKILLI KART İLETİŞİM SİSTEMLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PKENT.IS",
+    "kisa": "PKENT",
+    "isim": "PETROKENT TURİZM A.Ş."
+  },
+  {
+    "sembol": "PLTUR.IS",
+    "kisa": "PLTUR",
+    "isim": "PLATFORM TURİZM TAŞIMACILIK GIDA İNŞAAT TEMİZLİK HİZMETLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PNLSN.IS",
+    "kisa": "PNLSN",
+    "isim": "PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PNSUT.IS",
+    "kisa": "PNSUT",
+    "isim": "PINAR SÜT MAMULLERİ SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "POLHO.IS",
+    "kisa": "POLHO",
+    "isim": "POLİSAN HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "POLTK.IS",
+    "kisa": "POLTK",
+    "isim": "POLİTEKNİK METAL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PRDGS.IS",
+    "kisa": "PRDGS",
+    "isim": "PARDUS GİRİŞİM SERMAYESİ YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "PRKAB.IS",
+    "kisa": "PRKAB",
+    "isim": "TÜRK PRYSMİAN KABLO VE SİSTEMLERİ A.Ş."
+  },
+  {
+    "sembol": "PRKME.IS",
+    "kisa": "PRKME",
+    "isim": "PARK ELEKTRİK ÜRETİM MADENCİLİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PRZMA.IS",
+    "kisa": "PRZMA",
+    "isim": "PRİZMA PRES MATBAACILIK YAYINCILIK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "PSDTC.IS",
+    "kisa": "PSDTC",
+    "isim": "PERGAMON STATUS DIŞ TİCARET A.Ş."
+  },
+  {
+    "sembol": "QNBFK.IS",
+    "kisa": "QNBFK",
+    "isim": "QNB Finansal Kiralama A.S."
+  },
+  {
+    "sembol": "QNBTR.IS",
+    "kisa": "QNBTR",
+    "isim": "QNB Bank AS"
+  },
+  {
+    "sembol": "QUAGR.IS",
+    "kisa": "QUAGR",
+    "isim": "QUA GRANITE HAYAL YAPI VE ÜRÜNLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "RALYH.IS",
+    "kisa": "RALYH",
+    "isim": "RAL YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "RAYSG.IS",
+    "kisa": "RAYSG",
+    "isim": "RAY SİGORTA A.Ş."
+  },
+  {
+    "sembol": "REEDR.IS",
+    "kisa": "REEDR",
+    "isim": "Reeder Teknoloji Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "RGYAS.IS",
+    "kisa": "RGYAS",
+    "isim": "RÖNESANS GAYRİMENKUL YATIRIM A.Ş."
+  },
+  {
+    "sembol": "RNPOL.IS",
+    "kisa": "RNPOL",
+    "isim": "RAİNBOW POLİKARBONAT SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "RODRG.IS",
+    "kisa": "RODRG",
+    "isim": "RODRİGO TEKSTİL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "RTALB.IS",
+    "kisa": "RTALB",
+    "isim": "RTA LABORATUVARLARI BİYOLOJİK ÜRÜNLER İLAÇ VE MAKİNE SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "RUBNS.IS",
+    "kisa": "RUBNS",
+    "isim": "RUBENİS TEKSTİL SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "RUZYE.IS",
+    "kisa": "RUZYE",
+    "isim": "Ruzy Madencilik Ve Enerji Yatirimlari Sanayi Ve Ticaret A.S."
+  },
+  {
+    "sembol": "RYSAS.IS",
+    "kisa": "RYSAS",
+    "isim": "REYSAŞ TAŞIMACILIK VE LOJİSTİK TİCARET A.Ş."
+  },
+  {
+    "sembol": "SAFKR.IS",
+    "kisa": "SAFKR",
+    "isim": "SAFKAR EGE SOĞUTMACILIK KLİMA SOĞUK HAVA TESİSLERİ İHRACAT İTHALAT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SAHOL.IS",
+    "kisa": "SAHOL",
+    "isim": "HACI ÖMER SABANCI HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "SAMAT.IS",
+    "kisa": "SAMAT",
+    "isim": "SARAY MATBAACILIK KAĞITÇILIK KIRTASİYECİLİK TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SANEL.IS",
+    "kisa": "SANEL",
+    "isim": "SAN-EL MÜHENDİSLİK ELEKTRİK TAAHHÜT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SANFM.IS",
+    "kisa": "SANFM",
+    "isim": "SANİFOAM ENDÜSTRİ VE TÜKETİM ÜRÜNLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "SANKO.IS",
+    "kisa": "SANKO",
+    "isim": "SANKO PAZARLAMA İTHALAT İHRACAT A.Ş."
+  },
+  {
+    "sembol": "SARKY.IS",
+    "kisa": "SARKY",
+    "isim": "SARKUYSAN ELEKTROLİTİK BAKIR SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SASA.IS",
+    "kisa": "SASA",
+    "isim": "SASA POLYESTER SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SAYAS.IS",
+    "kisa": "SAYAS",
+    "isim": "SAY YENİLENEBİLİR ENERJİ EKİPMANLARI SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SDTTR.IS",
+    "kisa": "SDTTR",
+    "isim": "SDT UZAY VE SAVUNMA TEKNOLOJİLERİ A.Ş."
+  },
+  {
+    "sembol": "SEGMN.IS",
+    "kisa": "SEGMN",
+    "isim": "Segmen Kardesler Gida Uretim ve Ambalaj Sanayi AS"
+  },
+  {
+    "sembol": "SEGYO.IS",
+    "kisa": "SEGYO",
+    "isim": "ŞEKER GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "SEKFK.IS",
+    "kisa": "SEKFK",
+    "isim": "ŞEKER FİNANSAL KİRALAMA A.Ş."
+  },
+  {
+    "sembol": "SEKUR.IS",
+    "kisa": "SEKUR",
+    "isim": "SEKURO PLASTİK AMBALAJ SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SELEC.IS",
+    "kisa": "SELEC",
+    "isim": "SELÇUK ECZA DEPOSU TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SELVA.IS",
+    "kisa": "SELVA",
+    "isim": "SELVA GIDA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SERNT.IS",
+    "kisa": "SERNT",
+    "isim": "Seranit Granit Seramik Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "SEYKM.IS",
+    "kisa": "SEYKM",
+    "isim": "SEYİTLER KİMYA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SILVR.IS",
+    "kisa": "SILVR",
+    "isim": "SİLVERLİNE ENDÜSTRİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SISE.IS",
+    "kisa": "SISE",
+    "isim": "TÜRKİYE ŞİŞE VE CAM FABRİKALARI A.Ş."
+  },
+  {
+    "sembol": "SKBNK.IS",
+    "kisa": "SKBNK",
+    "isim": "ŞEKERBANK T.A.Ş."
+  },
+  {
+    "sembol": "SKTAS.IS",
+    "kisa": "SKTAS",
+    "isim": "SÖKTAŞ TEKSTİL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SKYLP.IS",
+    "kisa": "SKYLP",
+    "isim": "Skyalp Finansal Teknolojiler ve Danismanlik A.S"
+  },
+  {
+    "sembol": "SKYMD.IS",
+    "kisa": "SKYMD",
+    "isim": "Seker Yatirim Menkul Degerler A.S."
+  },
+  {
+    "sembol": "SMART.IS",
+    "kisa": "SMART",
+    "isim": "SMARTİKS YAZILIM A.Ş."
+  },
+  {
+    "sembol": "SMRTG.IS",
+    "kisa": "SMRTG",
+    "isim": "SMART GÜNEŞ ENERJİSİ TEKNOLOJİLERİ ARAŞTIRMA GELİŞTİRME ÜRETİM SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SMRVA.IS",
+    "kisa": "SMRVA",
+    "isim": "Sumer Varlik Yonetim A.S."
+  },
+  {
+    "sembol": "SNICA.IS",
+    "kisa": "SNICA",
+    "isim": "SANİCA ISI SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SNPAM.IS",
+    "kisa": "SNPAM",
+    "isim": "SÖNMEZ PAMUKLU SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "SODSN.IS",
+    "kisa": "SODSN",
+    "isim": "SODAŞ SODYUM SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "SOKE.IS",
+    "kisa": "SOKE",
+    "isim": "SÖKE DEĞİRMENCİLİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SOKM.IS",
+    "kisa": "SOKM",
+    "isim": "ŞOK MARKETLER TİCARET A.Ş."
+  },
+  {
+    "sembol": "SONME.IS",
+    "kisa": "SONME",
+    "isim": "SÖNMEZ FİLAMENT SENTETİK İPLİK VE ELYAF SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SRVGY.IS",
+    "kisa": "SRVGY",
+    "isim": "SERVET GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "SUMAS.IS",
+    "kisa": "SUMAS",
+    "isim": "SUMAŞ SUNİ TAHTA VE MOBİLYA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "SUNTK.IS",
+    "kisa": "SUNTK",
+    "isim": "SUN TEKSTİL SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "SURGY.IS",
+    "kisa": "SURGY",
+    "isim": "Sur Tatil Evleri Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "SUWEN.IS",
+    "kisa": "SUWEN",
+    "isim": "SUWEN TEKSTİL SANAYİ PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "TABGD.IS",
+    "kisa": "TABGD",
+    "isim": "TAB Gida Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "TARKM.IS",
+    "kisa": "TARKM",
+    "isim": "Tarkim Bitki Koruma Sanayi ve Ticaret A.S."
+  },
+  {
+    "sembol": "TATEN.IS",
+    "kisa": "TATEN",
+    "isim": "Tatlipinar Enerji Uretim A.S."
+  },
+  {
+    "sembol": "TATGD.IS",
+    "kisa": "TATGD",
+    "isim": "TAT GIDA SANAYİ A.Ş."
+  },
+  {
+    "sembol": "TAVHL.IS",
+    "kisa": "TAVHL",
+    "isim": "TAV HAVALİMANLARI HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "TBORG.IS",
+    "kisa": "TBORG",
+    "isim": "TÜRK TUBORG BİRA VE MALT SANAYİİ A.Ş."
+  },
+  {
+    "sembol": "TCELL.IS",
+    "kisa": "TCELL",
+    "isim": "TURKCELL İLETİŞİM HİZMETLERİ A.Ş."
+  },
+  {
+    "sembol": "TCKRC.IS",
+    "kisa": "TCKRC",
+    "isim": "Kirac Galvaniz Telekominikasyon Metal Makine Insaat Elektrik Sanayi Ve Ticaret AS"
+  },
+  {
+    "sembol": "TDGYO.IS",
+    "kisa": "TDGYO",
+    "isim": "TREND GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "TEKTU.IS",
+    "kisa": "TEKTU",
+    "isim": "TEK-ART İNŞAAT TİCARET TURİZM SANAYİ VE YATIRIMLAR A.Ş."
+  },
+  {
+    "sembol": "TERA.IS",
+    "kisa": "TERA",
+    "isim": "TERA YATIRIM MENKUL DEĞERLER A.Ş."
+  },
+  {
+    "sembol": "TEZOL.IS",
+    "kisa": "TEZOL",
+    "isim": "EUROPAP TEZOL KAĞIT SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "TGSAS.IS",
+    "kisa": "TGSAS",
+    "isim": "TGS DIŞ TİCARET A.Ş."
+  },
+  {
+    "sembol": "THYAO.IS",
+    "kisa": "THYAO",
+    "isim": "TÜRK HAVA YOLLARI A.O."
+  },
+  {
+    "sembol": "TKFEN.IS",
+    "kisa": "TKFEN",
+    "isim": "TEKFEN HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "TKNSA.IS",
+    "kisa": "TKNSA",
+    "isim": "TEKNOSA İÇ VE DIŞ TİCARET A.Ş."
+  },
+  {
+    "sembol": "TLMAN.IS",
+    "kisa": "TLMAN",
+    "isim": "TRABZON LİMAN İŞLETMECİLİĞİ A.Ş."
+  },
+  {
+    "sembol": "TMPOL.IS",
+    "kisa": "TMPOL",
+    "isim": "TEMAPOL POLİMER PLASTİK VE İNŞAAT SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "TMSN.IS",
+    "kisa": "TMSN",
+    "isim": "TÜMOSAN MOTOR VE TRAKTÖR SANAYİ A.Ş."
+  },
+  {
+    "sembol": "TNZTP.IS",
+    "kisa": "TNZTP",
+    "isim": "TAPDİ OKSİJEN ÖZEL SAĞLIK VE EĞİTİM HİZMETLERİ SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "TOASO.IS",
+    "kisa": "TOASO",
+    "isim": "TOFAŞ TÜRK OTOMOBİL FABRİKASI A.Ş."
+  },
+  {
+    "sembol": "TRALT.IS",
+    "kisa": "TRALT",
+    "isim": "Turk Altin Isletmeleri A.S."
+  },
+  {
+    "sembol": "TRCAS.IS",
+    "kisa": "TRCAS",
+    "isim": "TURCAS PETROL A.Ş."
+  },
+  {
+    "sembol": "TRENJ.IS",
+    "kisa": "TRENJ",
+    "isim": "TR Dogal Enerji Kaynaklari Arastirma ve Uretim Anonim Sirketi"
+  },
+  {
+    "sembol": "TRHOL.IS",
+    "kisa": "TRHOL",
+    "isim": "Tera Financial Investments Holding A.S."
+  },
+  {
+    "sembol": "TRILC.IS",
+    "kisa": "TRILC",
+    "isim": "TURK İLAÇ VE SERUM SANAYİ A.Ş."
+  },
+  {
+    "sembol": "TRMET.IS",
+    "kisa": "TRMET",
+    "isim": "TR Anadolu Metal Madencilik Isletmeleri Anonim Sirketi"
+  },
+  {
+    "sembol": "TSKB.IS",
+    "kisa": "TSKB",
+    "isim": "TÜRKİYE SINAİ KALKINMA BANKASI A.Ş."
+  },
+  {
+    "sembol": "TSPOR.IS",
+    "kisa": "TSPOR",
+    "isim": "TRABZONSPOR SPORTİF YATIRIM VE FUTBOL İŞLETMECİLİĞİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "TTKOM.IS",
+    "kisa": "TTKOM",
+    "isim": "TÜRK TELEKOMÜNİKASYON A.Ş."
+  },
+  {
+    "sembol": "TTRAK.IS",
+    "kisa": "TTRAK",
+    "isim": "TÜRK TRAKTÖR VE ZİRAAT MAKİNELERİ A.Ş."
+  },
+  {
+    "sembol": "TUCLK.IS",
+    "kisa": "TUCLK",
+    "isim": "TUĞÇELİK ALÜMİNYUM VE METAL MAMÜLLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "TUKAS.IS",
+    "kisa": "TUKAS",
+    "isim": "TUKAŞ GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "TUPRS.IS",
+    "kisa": "TUPRS",
+    "isim": "TÜPRAŞ-TÜRKİYE PETROL RAFİNERİLERİ A.Ş."
+  },
+  {
+    "sembol": "TUREX.IS",
+    "kisa": "TUREX",
+    "isim": "TUREKS TURİZM TAŞIMACILIK A.Ş."
+  },
+  {
+    "sembol": "TURGG.IS",
+    "kisa": "TURGG",
+    "isim": "TÜRKER PROJE GAYRİMENKUL VE YATIRIM GELİŞTİRME A.Ş."
+  },
+  {
+    "sembol": "TURSG.IS",
+    "kisa": "TURSG",
+    "isim": "TÜRKİYE SİGORTA A.Ş."
+  },
+  {
+    "sembol": "UCAYM.IS",
+    "kisa": "UCAYM",
+    "isim": "Ucay Muhendislik Enerji ve Iklimlendirme Teknolojileri"
+  },
+  {
+    "sembol": "UFUK.IS",
+    "kisa": "UFUK",
+    "isim": "UFUK YATIRIM YÖNETİM VE GAYRİMENKUL A.Ş."
+  },
+  {
+    "sembol": "ULAS.IS",
+    "kisa": "ULAS",
+    "isim": "ULAŞLAR TURİZM YATIRIMLARI VE DAYANIKLI TÜKETİM MALLARI TİCARET PAZARLAMA A.Ş."
+  },
+  {
+    "sembol": "ULKER.IS",
+    "kisa": "ULKER",
+    "isim": "ÜLKER BİSKÜVİ SANAYİ A.Ş."
+  },
+  {
+    "sembol": "ULUFA.IS",
+    "kisa": "ULUFA",
+    "isim": "ULUSAL FAKTORİNG A.Ş."
+  },
+  {
+    "sembol": "ULUSE.IS",
+    "kisa": "ULUSE",
+    "isim": "ULUSOY ELEKTRİK İMALAT TAAHHÜT VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ULUUN.IS",
+    "kisa": "ULUUN",
+    "isim": "ULUSOY UN SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "UNLU.IS",
+    "kisa": "UNLU",
+    "isim": "ÜNLÜ YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "USAK.IS",
+    "kisa": "USAK",
+    "isim": "UŞAK SERAMİK SANAYİ A.Ş."
+  },
+  {
+    "sembol": "VAKBN.IS",
+    "kisa": "VAKBN",
+    "isim": "TÜRKİYE VAKIFLAR BANKASI T.A.O."
+  },
+  {
+    "sembol": "VAKFA.IS",
+    "kisa": "VAKFA",
+    "isim": "VAKIF FAKTORİNG A.Ş."
+  },
+  {
+    "sembol": "VAKFN.IS",
+    "kisa": "VAKFN",
+    "isim": "VAKIF FİNANSAL KİRALAMA A.Ş."
+  },
+  {
+    "sembol": "VAKKO.IS",
+    "kisa": "VAKKO",
+    "isim": "VAKKO TEKSTİL VE HAZIR GİYİM SANAYİ İŞLETMELERİ A.Ş."
+  },
+  {
+    "sembol": "VANGD.IS",
+    "kisa": "VANGD",
+    "isim": "VANET GIDA SANAYİ İÇ VE DIŞ TİCARET A.Ş."
+  },
+  {
+    "sembol": "VBTYZ.IS",
+    "kisa": "VBTYZ",
+    "isim": "VBT YAZILIM A.Ş."
+  },
+  {
+    "sembol": "VERUS.IS",
+    "kisa": "VERUS",
+    "isim": "VERUSA HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "VESBE.IS",
+    "kisa": "VESBE",
+    "isim": "VESTEL BEYAZ EŞYA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "VESTL.IS",
+    "kisa": "VESTL",
+    "isim": "VESTEL ELEKTRONİK SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "VKFYO.IS",
+    "kisa": "VKFYO",
+    "isim": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş."
+  },
+  {
+    "sembol": "VKING.IS",
+    "kisa": "VKING",
+    "isim": "VİKİNG KAĞIT VE SELÜLOZ A.Ş."
+  },
+  {
+    "sembol": "VRGYO.IS",
+    "kisa": "VRGYO",
+    "isim": "Vera Konsept Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "VSNMD.IS",
+    "kisa": "VSNMD",
+    "isim": "Visne Madencilik Uretim Sanayi ve Ticaret AS"
+  },
+  {
+    "sembol": "YAPRK.IS",
+    "kisa": "YAPRK",
+    "isim": "YAPRAK SÜT VE BESİ ÇİFTLİKLERİ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "YATAS.IS",
+    "kisa": "YATAS",
+    "isim": "YATAŞ YATAK VE YORGAN SANAYİ TİCARET A.Ş."
+  },
+  {
+    "sembol": "YAYLA.IS",
+    "kisa": "YAYLA",
+    "isim": "YAYLA ENERJİ ÜRETİM TURİZM VE İNŞAAT TİCARET A.Ş."
+  },
+  {
+    "sembol": "YBTAS.IS",
+    "kisa": "YBTAS",
+    "isim": "YİBİTAŞ YOZGAT İŞÇİ BİRLİĞİ İNŞAAT MALZEMELERİ TİCARET VE SANAYİ A.Ş."
+  },
+  {
+    "sembol": "YEOTK.IS",
+    "kisa": "YEOTK",
+    "isim": "YEO TEKNOLOJİ ENERJİ VE ENDÜSTRİ A.Ş."
+  },
+  {
+    "sembol": "YESIL.IS",
+    "kisa": "YESIL",
+    "isim": "YEŞİL YATIRIM HOLDİNG A.Ş."
+  },
+  {
+    "sembol": "YIGIT.IS",
+    "kisa": "YIGIT",
+    "isim": "Yigit Aku Malzemeleri Nakliyat Turizm Insaat Sanayi Ve Ticaret"
+  },
+  {
+    "sembol": "YKBNK.IS",
+    "kisa": "YKBNK",
+    "isim": "YAPI VE KREDİ BANKASI A.Ş."
+  },
+  {
+    "sembol": "YKSLN.IS",
+    "kisa": "YKSLN",
+    "isim": "YÜKSELEN ÇELİK A.Ş."
+  },
+  {
+    "sembol": "YONGA.IS",
+    "kisa": "YONGA",
+    "isim": "YONGA MOBİLYA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "YUNSA.IS",
+    "kisa": "YUNSA",
+    "isim": "YÜNSA YÜNLÜ SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "YYAPI.IS",
+    "kisa": "YYAPI",
+    "isim": "YEŞİL YAPI ENDÜSTRİSİ A.Ş."
+  },
+  {
+    "sembol": "YYLGD.IS",
+    "kisa": "YYLGD",
+    "isim": "YAYLA AGRO GIDA SANAYİ VE TİCARET A.Ş."
+  },
+  {
+    "sembol": "ZEDUR.IS",
+    "kisa": "ZEDUR",
+    "isim": "ZEDUR ENERJİ ELEKTRİK ÜRETİM A.Ş."
+  },
+  {
+    "sembol": "ZERGY.IS",
+    "kisa": "ZERGY",
+    "isim": "Zeray Gayrimenkul Yatirim Ortakligi AS"
+  },
+  {
+    "sembol": "ZGYO.IS",
+    "kisa": "ZGYO",
+    "isim": "Z Gayrimenkul Yatirim Ortakligi A.S."
+  },
+  {
+    "sembol": "ZOREN.IS",
+    "kisa": "ZOREN",
+    "isim": "ZORLU ENERJİ ELEKTRİK ÜRETİM A.Ş."
+  }
+]

@@ -3,7 +3,7 @@ Borsa Takip - FastAPI Backend
 Çalıştırmak için: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 """
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import requests
@@ -61,11 +61,11 @@ class HisseSil(BaseModel):
 TV_CACHE = {"data": None, "time": None}
 
 def tum_market_verisini_getir():
-    """TradingView kullanarak tüm BIST hisselerini saniyesinde çeker"""
+    """TradingView kullanarak tüm BIST hisselerini saniyesinde çeker (15s önbellekli)"""
     global TV_CACHE
     now = datetime.datetime.now()
     if TV_CACHE["data"] and TV_CACHE["time"]:
-        if (now - TV_CACHE["time"]).total_seconds() < 2:
+        if (now - TV_CACHE["time"]).total_seconds() < 15:
             return TV_CACHE["data"]
             
     url = "https://scanner.tradingview.com/turkey/scan"
@@ -75,9 +75,12 @@ def tum_market_verisini_getir():
         "sort": {"sortBy": "change", "sortOrder": "desc"},
         "options": {"lang": "tr"}
     }
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
     
     try:
-        resp = requests.post(url, json=payload, timeout=10)
+        resp = requests.post(url, json=payload, headers=headers, timeout=8)
         data = resp.json().get("data", [])
         sonuc = {}
         for item in data:
@@ -103,59 +106,149 @@ def tum_market_verisini_getir():
         return TV_CACHE["data"] or {}
 
 # --- Yardımcı Fonksiyon (Detay ve Grafik İçin YFinance) ---
-def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = "1d"):
-    """Yahoo Finance'den veri çek (hata payını minimize eder)"""
+def _clean_num(val, default=0.0):
+    import math
     try:
-        # Ticker objesi oluştur but info'yu hemen çağırma (yavaş ve riskli)
+        if val is None or math.isnan(val) or math.isinf(val):
+            return default
+        return round(float(val), 2)
+    except:
+        return default
+
+def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = "1d"):
+    """Yahoo Finance'den veri çek (NaN korumalı ve TradingView fallback'li)"""
+    market_data = tum_market_verisini_getir()
+    tv_info = market_data.get(sembol, {})
+
+    try:
         ticker = yf.Ticker(sembol)
-        # Belirtilen aralık ve frekansta veri çek
         history = ticker.history(period=range_val, interval=interval_val)
 
-        if history.empty and range_val == "1d":
-            # Haftasonu veya tatil günlerinde yfinance 1d için boş dönebiliyor.
-            history = ticker.history(period="5d", interval=interval_val)
-            if not history.empty:
-                # Sadece son işlem gününün verilerini al
-                son_gun = history.index[-1].date()
-                history = history[history.index.date == son_gun]
+        if history.empty and range_val in ["1d", "5d", "7d"]:
+            history = ticker.history(period="1mo", interval=interval_val)
+
+        # NaN içeren satırları temizle
+        if not history.empty and "Close" in history.columns:
+            history = history.dropna(subset=["Close"])
 
         if history.empty:
+            # Sadece TradingView verisi varsa temel veriyi dön
+            if tv_info:
+                return {
+                    "sembol": sembol,
+                    "isim": tv_info.get("isim", sembol.replace(".IS", "")),
+                    "son_fiyat": _clean_num(tv_info.get("son_fiyat")),
+                    "degisim_yuzdesi": _clean_num(tv_info.get("degisim_yuzdesi")),
+                    "acilis": _clean_num(tv_info.get("son_fiyat")),
+                    "yuksek": _clean_num(tv_info.get("son_fiyat")),
+                    "dusuk": _clean_num(tv_info.get("son_fiyat")),
+                    "hacim": 0,
+                    "grafik_verileri": [],
+                    "grafik_timestamps": []
+                }
             return None
 
         # Son kapanış ve bir önceki kapanış
-        son_fiyat = round(history["Close"].iloc[-1], 2)
-        if len(history) > 1:
-            onceki_kapanis = history["Close"].iloc[-2]
-            degisim_yuzdesi = round(((son_fiyat - onceki_kapanis) / onceki_kapanis) * 100, 2)
-        else:
-            degisim_yuzdesi = 0.0
+        last_close = _clean_num(history["Close"].iloc[-1])
+        son_fiyat = _clean_num(tv_info.get("son_fiyat", last_close))
+        if son_fiyat == 0.0:
+            son_fiyat = last_close
 
-        # longName bazen hata veriyor, try-except içinde alalım
+        if len(history) > 1:
+            prev_close = _clean_num(history["Close"].iloc[-2])
+            if prev_close > 0:
+                degisim_yuzdesi = _clean_num(((son_fiyat - prev_close) / prev_close) * 100)
+            else:
+                degisim_yuzdesi = _clean_num(tv_info.get("degisim_yuzdesi", 0.0))
+        else:
+            degisim_yuzdesi = _clean_num(tv_info.get("degisim_yuzdesi", 0.0))
+
         try:
-            isim = ticker.info.get("longName", sembol.replace(".IS", ""))
+            isim = ticker.info.get("longName") or tv_info.get("isim") or sembol.replace(".IS", "")
         except:
-            isim = sembol.replace(".IS", "")
+            isim = tv_info.get("isim") or sembol.replace(".IS", "")
+
+        last_open = _clean_num(history["Open"].iloc[-1]) if "Open" in history.columns else son_fiyat
+        last_high = _clean_num(history["High"].iloc[-1]) if "High" in history.columns else son_fiyat
+        last_low = _clean_num(history["Low"].iloc[-1]) if "Low" in history.columns else son_fiyat
+        last_vol = int(history["Volume"].iloc[-1]) if "Volume" in history.columns and not math.isnan(history["Volume"].iloc[-1]) else 0
+
+        grafik_verileri = []
+        grafik_timestamps = []
+        tablo_verileri = []
+        prev_fiyat = None
+
+        for idx, row in history.iterrows():
+            fiyat = _clean_num(row["Close"])
+            if fiyat > 0:
+                grafik_verileri.append({"tarih": str(idx), "fiyat": fiyat})
+                ts = int(idx.timestamp())
+                grafik_timestamps.append(ts)
+
+                o = _clean_num(row["Open"]) if "Open" in history.columns else fiyat
+                h = _clean_num(row["High"]) if "High" in history.columns else fiyat
+                l = _clean_num(row["Low"]) if "Low" in history.columns else fiyat
+                v = int(row["Volume"]) if "Volume" in history.columns and not math.isnan(row["Volume"]) else 0
+
+                if prev_fiyat is not None and prev_fiyat > 0:
+                    deg = _clean_num(((fiyat - prev_fiyat) / prev_fiyat) * 100)
+                elif o > 0:
+                    deg = _clean_num(((fiyat - o) / o) * 100)
+                else:
+                    deg = 0.0
+                prev_fiyat = fiyat
+
+                try:
+                    dt = datetime.datetime.fromtimestamp(ts)
+                    if range_val == "1d":
+                        t_str = dt.strftime("%H:%M")
+                    elif range_val in ["5d", "7d"]:
+                        t_str = dt.strftime("%d.%m %H:%M")
+                    else:
+                        t_str = dt.strftime("%d.%m.%Y")
+                except:
+                    t_str = str(idx)
+
+                tablo_verileri.append({
+                    "tarih": t_str,
+                    "timestamp": ts,
+                    "fiyat": fiyat,
+                    "acilis": o,
+                    "yuksek": h,
+                    "dusuk": l,
+                    "hacim": v,
+                    "degisim": deg
+                })
 
         return {
             "sembol": sembol,
             "isim": isim,
             "son_fiyat": son_fiyat,
             "degisim_yuzdesi": degisim_yuzdesi,
-            "acilis": round(history["Open"].iloc[-1], 2),
-            "yuksek": round(history["High"].iloc[-1], 2),
-            "dusuk": round(history["Low"].iloc[-1], 2),
-            "hacim": int(history["Volume"].iloc[-1]) if "Volume" in history.columns else 0,
-            "grafik_verileri": [
-                {"tarih": str(idx), "fiyat": round(row["Close"], 2)}
-                for idx, row in history.iterrows()
-            ],
-            "grafik_timestamps": [
-                int(idx.timestamp())
-                for idx, row in history.iterrows()
-            ]
+            "acilis": last_open,
+            "yuksek": last_high,
+            "dusuk": last_low,
+            "hacim": last_vol,
+            "grafik_verileri": grafik_verileri,
+            "grafik_timestamps": grafik_timestamps,
+            "tablo_verileri": tablo_verileri
         }
     except Exception as e:
         print(f"Hisse Veri Hatası ({sembol}): {e}")
+        if tv_info:
+            return {
+                "sembol": sembol,
+                "isim": tv_info.get("isim", sembol.replace(".IS", "")),
+                "son_fiyat": _clean_num(tv_info.get("son_fiyat")),
+                "degisim_yuzdesi": _clean_num(tv_info.get("degisim_yuzdesi")),
+                "acilis": _clean_num(tv_info.get("son_fiyat")),
+                "yuksek": _clean_num(tv_info.get("son_fiyat")),
+                "dusuk": _clean_num(tv_info.get("son_fiyat")),
+                "hacim": 0,
+                "grafik_verileri": [],
+                "grafik_timestamps": [],
+                "tablo_verileri": []
+            }
         return None
 
 # ==================== ENDPOINTS ====================
@@ -320,10 +413,27 @@ def hisse_detay(sembol: str, range: str = "1mo", interval: str = "1d"):
         raise HTTPException(status_code=404, detail=f"{sembol} bulunamadı veya veri çekilemedi")
     return veri
 
+# --- YARDIMCI: Header'dan key'leri ve seçili sağlayıcıyı çıkar ---
+
+def _extract_keys(request: Request) -> tuple[dict, str]:
+    """İstek header'larından API key'leri ve seçilen AI modelini çıkarır."""
+    keys = {}
+    gemini = request.headers.get("x-gemini-key", "")
+    groq = request.headers.get("x-groq-key", "")
+    openrouter = request.headers.get("x-openrouter-key", "")
+    provider = request.headers.get("x-selected-provider", "") or request.headers.get("x-provider", "")
+    if gemini:
+        keys["gemini"] = gemini
+    if groq:
+        keys["groq"] = groq
+    if openrouter:
+        keys["openrouter"] = openrouter
+    return keys, provider.lower().strip()
+
 # --- YAPAY ZEKA TAHMİNİ (Multi-provider) ---
 
 @app.get("/ai-prediction/{sembol}")
-def ai_tahmini(sembol: str):
+def ai_tahmini(sembol: str, request: Request, provider: str | None = None):
     """AI hisse analizi — Gemini → Groq → OpenRouter fallback"""
     sembol = sembol.upper()
     if not sembol.endswith(".IS"):
@@ -334,9 +444,11 @@ def ai_tahmini(sembol: str):
         raise HTTPException(status_code=404, detail=f"{sembol} bulunamadı")
 
     tarih = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    keys, header_provider = _extract_keys(request)
+    active_provider = provider or header_provider or None
 
     try:
-        analiz = ai.hisse_analiz_yap(sembol, veri)
+        analiz = ai.hisse_analiz_yap(sembol, veri, keys=keys, preferred_provider=active_provider)
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"AI hatası: {e}")
 
@@ -353,11 +465,14 @@ def ai_tahmini(sembol: str):
 class AiChatIstek(BaseModel):
     soru: str
     sembol: str = ""
+    provider: str | None = None
 
 @app.post("/ai-chat")
-def ai_sohbet(istek: AiChatIstek):
+def ai_sohbet(istek: AiChatIstek, request: Request):
     """Serbest soru — Gemini → Groq → OpenRouter fallback"""
     tarih = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    keys, header_provider = _extract_keys(request)
+    active_provider = istek.provider or header_provider or None
 
     hisse_bilgi = ""
     if istek.sembol.strip():
@@ -373,7 +488,7 @@ def ai_sohbet(istek: AiChatIstek):
             )
 
     try:
-        result = ai.ai_chat(istek.soru, hisse_bilgi)
+        result = ai.ai_chat(istek.soru, hisse_bilgi, keys=keys, preferred_provider=active_provider)
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"AI hatası: {e}")
 

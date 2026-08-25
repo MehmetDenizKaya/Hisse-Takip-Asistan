@@ -373,36 +373,56 @@ class _AiContentState extends State<AiContent> {
     ),
   );
 
-  Widget _buildError() => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.error_outline, size: 48, color: Color(0xFFFF4B4B)),
-          const SizedBox(height: 16),
-          const Text(
-            'Yapay zeka analizi başarısız :(',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              color: Color(0xFFFF4B4B),
+  Widget _buildError() {
+    final err = widget.aiHata ?? '';
+    final isKeyError = err.toLowerCase().contains('api key') ||
+        err.toLowerCase().contains('leaked') ||
+        err.toLowerCase().contains('403') ||
+        err.toLowerCase().contains('anahtar');
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 48, color: Color(0xFFFF4B4B)),
+            const SizedBox(height: 16),
+            const Text(
+              'Yapay zeka analizi yapılamadı',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: Color(0xFFFF4B4B),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            widget.aiHata ?? '',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white38, fontSize: 12),
-          ),
-          const SizedBox(height: 24),
-          ElevatedButton.icon(
-            onPressed: widget.onRefresh,
-            icon: const Icon(Icons.refresh),
-            label: const Text('Tekrar Dene'),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              isKeyError
+                  ? 'AI API anahtarı geçersiz veya tanımlanmamış. Lütfen Ayarlar sayfasından kendi ücretsiz Gemini veya Groq anahtarınızı girin.'
+                  : err,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white60, fontSize: 13, height: 1.4),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: widget.onRefresh,
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: const Text('Tekrar Dene'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF161B22),
+                    foregroundColor: Colors.white,
+                    side: const BorderSide(color: Color(0xFF30363D)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

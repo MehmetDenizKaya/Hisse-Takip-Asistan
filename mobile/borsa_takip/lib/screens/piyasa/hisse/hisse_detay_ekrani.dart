@@ -29,7 +29,7 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
 
   final List<Map<String, String>> _filtreler = [
     {'label': '1G', 'range': '1d', 'interval': '15m'},
-    {'label': '5G', 'range': '5d', 'interval': '1h'},
+    {'label': '7G', 'range': '7d', 'interval': '1h'},
     {'label': '1A', 'range': '1mo', 'interval': '1d'},
     {'label': '6A', 'range': '6mo', 'interval': '1d'},
     {'label': '1Y', 'range': '1y', 'interval': '1wk'},

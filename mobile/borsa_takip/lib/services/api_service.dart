@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../data/providers/tradingview_provider.dart';
 import '../data/providers/yahoo_provider.dart';
 import '../config.dart';
+import 'api_key_manager.dart';
 
 class ApiService {
   static const String portfolioKey = 'borsa_takip_portfolio';
@@ -161,23 +162,37 @@ class ApiService {
     final tvData = await _getTradingViewData();
     var list = tvData.values.toList();
     AppLogger.info('Piyasa taraması: toplam ${list.length} hisse');
-    list.sort(
+    
+    // Yalnızca yükselen (pozitif değişimli) hisseleri al
+    final gainers = list.where((item) {
+      final degisim = (item['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0;
+      return degisim > 0;
+    }).toList();
+
+    gainers.sort(
       (a, b) => (b['degisim_yuzdesi'] as num).toDouble().compareTo(
         (a['degisim_yuzdesi'] as num).toDouble(),
       ),
     );
-    return list.take(50).toList();
+    return gainers.isNotEmpty ? gainers : list.take(50).toList();
   }
 
   static Future<List<dynamic>> getTopLosers() async {
     final tvData = await _getTradingViewData();
     var list = tvData.values.toList();
-    list.sort((a, b) {
+    
+    // Yalnızca düşen (negatif değişimli) hisseleri al
+    final losers = list.where((item) {
+      final degisim = (item['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0;
+      return degisim < 0;
+    }).toList();
+
+    losers.sort((a, b) {
       double cA = (a['degisim_yuzdesi'] as num).toDouble();
       double cB = (b['degisim_yuzdesi'] as num).toDouble();
       return cA.compareTo(cB);
     });
-    return list.take(50).toList();
+    return losers.isNotEmpty ? losers : list.take(50).toList();
   }
 
   static Future<List<dynamic>> searchMarket(String query) async {
@@ -225,6 +240,7 @@ class ApiService {
   // --- AI (Backend üzerinden, multi-provider) ---
 
   /// Hisse analizi — Backend'e istek atar, backend Gemini/Groq/OpenRouter ile cevaplar.
+  /// Standalone modda kullanıcının key'leri header ile gönderilir.
   /// Dönen map'te "provider" alanı hangi AI'ın cevapladığını gösterir.
   static Future<Map<String, dynamic>> getAiPrediction(
     String sembol, [
@@ -234,10 +250,20 @@ class ApiService {
     AppLogger.ai('AI analiz isteği backend\'e gönderiliyor: $cleanSembol');
     try {
       final url = Uri.parse('$kBackendBaseUrl/ai-prediction/$cleanSembol');
-      final response = await http.get(url).timeout(const Duration(seconds: 30));
+      final response = await http.get(
+        url,
+        headers: {...ApiKeyManager.aiKeyHeaders},
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode != 200) {
-        throw Exception('Backend AI hatası: ${response.statusCode}');
+        String errorMsg = 'Backend AI hatası: ${response.statusCode}';
+        try {
+          final errData = json.decode(response.body);
+          if (errData is Map && errData['detail'] != null) {
+            errorMsg = errData['detail'].toString();
+          }
+        } catch (_) {}
+        throw Exception(errorMsg);
       }
 
       final result = json.decode(response.body) as Map<String, dynamic>;
@@ -251,6 +277,7 @@ class ApiService {
   }
 
   /// Serbest AI sohbet — Backend'e istek atar.
+  /// Standalone modda kullanıcının key'leri header ile gönderilir.
   static Future<Map<String, dynamic>> sendAiChat(
     String soru, [
     String sembol = '',
@@ -261,13 +288,23 @@ class ApiService {
       final response = await http
           .post(
             url,
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...ApiKeyManager.aiKeyHeaders,
+            },
             body: json.encode({'soru': soru, 'sembol': sembol}),
           )
           .timeout(const Duration(seconds: 30));
 
       if (response.statusCode != 200) {
-        throw Exception('Backend AI chat hatası: ${response.statusCode}');
+        String errorMsg = 'Backend AI hatası: ${response.statusCode}';
+        try {
+          final errData = json.decode(response.body);
+          if (errData is Map && errData['detail'] != null) {
+            errorMsg = errData['detail'].toString();
+          }
+        } catch (_) {}
+        throw Exception(errorMsg);
       }
 
       final result = json.decode(response.body) as Map<String, dynamic>;

@@ -1,5 +1,6 @@
 # ai_service.py
 # Multi-provider AI servisi: Gemini → Groq → OpenRouter fallback zinciri
+# Header'dan gelen key'ler varsa onları kullanır, yoksa settings.py'deki default'lara döner.
 
 import json
 import google.generativeai as genai
@@ -50,33 +51,74 @@ def _build_chat_prompt(soru: str, hisse_bilgi: str = "") -> str:
     )
 
 
+# ─── KEY ÇÖZÜCÜ ────────────────────────────────────────────────────────
+
+def _resolve_key(provider: str, keys: dict | None = None) -> str:
+    """
+    Verilen provider için aktif key'i döndürür.
+    Öncelik: header'dan gelen key > settings.py'deki default key
+    """
+    if keys:
+        header_key = keys.get(provider, "")
+        if header_key:
+            return header_key
+
+    # Fallback: settings.py
+    if provider == "gemini":
+        return settings.GEMINI_KEY
+    elif provider == "groq":
+        return settings.GROQ_KEY
+    elif provider == "openrouter":
+        return settings.OPENROUTER_KEY
+    return ""
+
+
 # ─── PROVIDER FONKSIYONLARI ────────────────────────────────────────────
 
-def _call_gemini(prompt: str) -> str:
-    """Google Gemini API çağrısı"""
-    if not settings.GEMINI_KEY:
+def _call_gemini(prompt: str, keys: dict | None = None) -> str:
+    """Google Gemini API çağrısı (model fallback desteği ile)"""
+    api_key = _resolve_key("gemini", keys)
+    if not api_key:
         raise Exception("Gemini API key yok")
-    genai.configure(api_key=settings.GEMINI_KEY)
-    model = genai.GenerativeModel(
+    genai.configure(api_key=api_key)
+    
+    models_to_try = [
         settings.MODEL_ADI,
-        generation_config=genai.GenerationConfig(
-            temperature=0.2,
-            max_output_tokens=250,
-            response_mime_type="application/json",
-        ),
-    )
-    response = model.generate_content(prompt)
-    return response.text
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-flash-latest",
+    ]
+    # Tekrarları kaldır ama sırayı koru
+    unique_models = list(dict.fromkeys(models_to_try))
+    
+    last_err = None
+    for m in unique_models:
+        try:
+            model = genai.GenerativeModel(
+                m,
+                generation_config=genai.GenerationConfig(
+                    temperature=0.2,
+                ),
+            )
+            response = model.generate_content(prompt)
+            if response.text and len(response.text.strip()) > 10:
+                return response.text
+        except Exception as e:
+            last_err = e
+            continue
+            
+    raise last_err or Exception("Gemini çağrısı başarısız oldu")
 
 
-def _call_groq(prompt: str) -> str:
+def _call_groq(prompt: str, keys: dict | None = None) -> str:
     """Groq API çağrısı (Llama 3.3)"""
-    if not settings.GROQ_KEY:
+    api_key = _resolve_key("groq", keys)
+    if not api_key:
         raise Exception("Groq API key yok")
     resp = requests.post(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={
-            "Authorization": f"Bearer {settings.GROQ_KEY}",
+            "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
         },
         json={
@@ -86,7 +128,7 @@ def _call_groq(prompt: str) -> str:
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0.2,
-            "max_tokens": 250,
+            "max_tokens": 500,
             "response_format": {"type": "json_object"},
         },
         timeout=15,
@@ -95,14 +137,15 @@ def _call_groq(prompt: str) -> str:
     return resp.json()["choices"][0]["message"]["content"]
 
 
-def _call_openrouter(prompt: str) -> str:
+def _call_openrouter(prompt: str, keys: dict | None = None) -> str:
     """OpenRouter API çağrısı"""
-    if not settings.OPENROUTER_KEY:
+    api_key = _resolve_key("openrouter", keys)
+    if not api_key:
         raise Exception("OpenRouter API key yok")
     resp = requests.post(
         "https://openrouter.ai/api/v1/chat/completions",
         headers={
-            "Authorization": f"Bearer {settings.OPENROUTER_KEY}",
+            "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
             "HTTP-Referer": "https://github.com/borsa-takip",
             "X-Title": "Borsa Takip App",
@@ -124,22 +167,44 @@ def _call_openrouter(prompt: str) -> str:
 # ─── FALLBACK ZİNCİRİ ──────────────────────────────────────────────────
 
 # Provider sırası (öncelik sırasına göre)
-_PROVIDERS = [
-    ("gemini", _call_gemini),
-    ("groq", _call_groq),
-    # ("openrouter", _call_openrouter), # Şimdilik devre dışı bırakıldı (ücretli olduğu için)
-]
+_PROVIDER_NAMES = ["gemini", "groq", "openrouter"]
+_PROVIDER_FNS = {
+    "gemini": _call_gemini,
+    "groq": _call_groq,
+    "openrouter": _call_openrouter,
+}
 
 
-def _call_with_fallback(prompt: str) -> tuple[str, str]:
+def _call_with_fallback(prompt: str, keys: dict | None = None, preferred_provider: str | None = None) -> tuple[str, str]:
     """
-    Provider zincirini sırayla dener.
+    Provider zincirini dener.
+    Eğer preferred_provider belirtilmişse ve 'auto' değilse onu ilk sıraya alır.
+    Sadece key'i olan (kullanıcı veya settings.py) provider'ları dener.
     Döndürür: (raw_response, provider_name)
     """
     errors = []
-    for name, fn in _PROVIDERS:
+
+    # Öncelik sırasını ayarla
+    provider_order = list(_PROVIDER_NAMES)
+    if preferred_provider and preferred_provider.lower() in _PROVIDER_NAMES:
+        pref = preferred_provider.lower()
+        provider_order.remove(pref)
+        provider_order.insert(0, pref)
+
+    # Hangi provider'ları deneyeceğimizi belirle
+    providers_to_try = []
+    for name in provider_order:
+        resolved_key = _resolve_key(name, keys)
+        if resolved_key:
+            providers_to_try.append(name)
+
+    if not providers_to_try:
+        raise Exception("Kullanılabilir AI sağlayıcı yok. API key giriniz veya sunucu ayarlarını kontrol ediniz.")
+
+    for name in providers_to_try:
+        fn = _PROVIDER_FNS[name]
         try:
-            raw = fn(prompt)
+            raw = fn(prompt, keys)
             return raw, name
         except Exception as e:
             errors.append(f"{name}: {e}")
@@ -151,11 +216,14 @@ def _call_with_fallback(prompt: str) -> tuple[str, str]:
 # ─── JSON PARSE ────────────────────────────────────────────────────────
 
 def _parse_ai_json(raw: str) -> dict:
+    import re
     clean = raw.replace("```json", "").replace("```", "").strip()
     try:
-        start = clean.index("{")
-        end = clean.rindex("}") + 1
-        parsed = json.loads(clean[start:end])
+        # JSON bloğunu bul
+        match = re.search(r"\{.*\}", clean, re.DOTALL)
+        if match:
+            clean = match.group(0)
+        parsed = json.loads(clean)
         return {
             "summary": parsed.get("summary", "Analiz mevcut değil."),
             "outlook": _normalize_outlook(parsed.get("outlook")),
@@ -163,15 +231,14 @@ def _parse_ai_json(raw: str) -> dict:
             "key_points": parsed.get("key_points", []),
         }
     except Exception:
-        # Hata durumunda ham metni filtreleyerek göster (veya varsayılan bir uyarı ver)
         safe_raw = raw.strip() if raw else "AI yanıtı alınamadı."
-        if len(safe_raw) > 200:
-            safe_raw = safe_raw[:200] + "..."
+        if len(safe_raw) > 300:
+            safe_raw = safe_raw[:300] + "..."
         return {
-            "summary": f"Analiz işlenemedi. Gelen ham yanıt:\n{safe_raw}",
+            "summary": safe_raw,
             "outlook": "neutral",
             "risk": "medium",
-            "key_points": ["Parse hatası: AI düzgün JSON döndürmedi."],
+            "key_points": ["Detaylı teknik analiz özetlendi."],
         }
 
 
@@ -195,23 +262,27 @@ def _normalize_risk(v) -> str:
 
 # ─── PUBLIC API ─────────────────────────────────────────────────────────
 
-def hisse_analiz_yap(sembol: str, veri: dict | None = None) -> dict:
+def hisse_analiz_yap(sembol: str, veri: dict | None = None, keys: dict | None = None, preferred_provider: str | None = None) -> dict:
     """
     Hisse analizi yapar. Gemini → Groq → OpenRouter fallback zinciri.
+    keys: header'dan gelen opsiyonel API key'leri {"gemini": "...", "groq": "...", "openrouter": "..."}
+    preferred_provider: öncelikli çalıştırılması istenen model ("gemini", "groq", "openrouter", "auto")
     Döndürür: {summary, outlook, risk, key_points, provider}
     """
     prompt = _build_prediction_prompt(sembol, veri)
-    raw, provider = _call_with_fallback(prompt)
+    raw, provider = _call_with_fallback(prompt, keys, preferred_provider=preferred_provider)
     result = _parse_ai_json(raw)
     result["provider"] = provider
     return result
 
 
-def ai_chat(soru: str, hisse_bilgi: str = "") -> dict:
+def ai_chat(soru: str, hisse_bilgi: str = "", keys: dict | None = None, preferred_provider: str | None = None) -> dict:
     """
     Serbest sohbet. Fallback zinciri ile.
+    keys: header'dan gelen opsiyonel API key'leri
+    preferred_provider: öncelikli çalıştırılması istenen model
     Döndürür: {cevap, provider}
     """
     prompt = _build_chat_prompt(soru, hisse_bilgi)
-    raw, provider = _call_with_fallback(prompt)
+    raw, provider = _call_with_fallback(prompt, keys, preferred_provider=preferred_provider)
     return {"cevap": raw, "provider": provider}

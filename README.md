@@ -1,60 +1,58 @@
 # 📈 Borsa Takip
 
-BIST (Borsa İstanbul) hisselerini anlık takip edebileceğiniz, kişisel portföyünüzü yönetebileceğiniz ve **Google Gemini AI** ile hisse analizi yapabileceğiniz bir mobil uygulamadır.
+BIST (Borsa İstanbul) hisselerini anlık takip edebileceğiniz, kişisel portföyünüzü yönetebileceğiniz ve **Çoklu Yapay Zeka Desteği (Gemini, Groq Llama 3.3, OpenRouter)** ile hisse analizi ve serbest sohbet yapabileceğiniz modern bir borsa takip uygulamasıdır.
 
-## Özellikler
+## 🚀 Özellikler
 
-- **Portföy Yönetimi** — Hisse ekle, sil ve anlık kâr/zarar durumunu takip et
-- **AI Destekli Analiz** — Gemini AI ile hisse hakkında soru sor, teknik analiz al
-- **Hisse Detay Sayfası** — 1 aylık fiyat grafiği, günlük değişim, hacim bilgisi
-- **Piyasa Ekranı** — Günün en çok kazandıran hisseleri ve hisse arama
-- **Anlık Veriler** — Yahoo Finance üzerinden gerçek zamanlı BIST verileri
+- **Portföy Yönetimi** — Hisse ekle, maliyet/adet güncelle, sil ve anlık kâr/zarar durumunu net olarak takip et.
+- **Çoklu AI Destekli Analiz & Sohbet** — Google Gemini, Groq (Llama 3.3) ve OpenRouter entegrasyonu ile akıllı hisse tahminleri, momentum analizleri ve soru-cevap.
+- **Hisse Detay & Grafik** — İnteraktif zaman aralığı (1G, 7G, 1A, 6A, 1Y), net fiyat grafiği, Açılış/En Yüksek/En Düşük metrik kartları.
+- **Detaylı Veri Tablosu** — Seçilen zaman aralığındaki tüm fiyat hareketlerini (Tarih, Fiyat, Değişim %, Hacim) içeren kronolojik veri tablosu.
+- **Piyasa Ekranı & Tarama** — 600+ BIST hissesi, En Çok Kazandıranlar, En Çok Kaybettirenler ve anlık arama.
+- **Akıllı Fallback Mimarisi** — Backend kapalı olsa dahi uygulama doğrudan TradingView Scanner API'sine bağlanarak kesintisiz veri sunar.
 
-## Teknolojiler
+## 🛠️ Teknolojiler
 
 - **Mobil:** Flutter (Dart)
-- **Backend:** FastAPI (Python)
-- **Veri Kaynağı:** Yahoo Finance
-- **Yapay Zeka:** Google Gemini 2.5 Flash
+- **Backend:** FastAPI (Python) & Uvicorn
+- **Veri Kaynakları:** TradingView Scanner API & Yahoo Finance (yfinance)
+- **Yapay Zeka:** Gemini 2.5 Flash / Groq Llama 3.3 70B / OpenRouter
 
-## Proje Yapısı
+## 📂 Proje Yapısı
 
 ```
-├── backend/             # FastAPI sunucusu
-│   ├── main.py          # API endpoint'leri
-│   └── gemini_service.py# Gemini AI servisi
+├── backend/                  # FastAPI Backend Sunucusu
+│   ├── main.py               # API endpoint'leri ve piyasa tarayıcısı
+│   ├── ai_service.py         # Gemini, Groq, OpenRouter fallback servisi
+│   ├── settings.py           # Sunucu ayarları ve varsayılan anahtarlar
+│   ├── bist_hisseler.json    # BIST hisse sembol listesi
+│   └── requirements.txt      # Python bağımlılıkları
 │
-└── mobile/borsa_takip/  # Flutter uygulaması
+└── mobile/borsa_takip/       # Flutter Mobil Uygulaması
     └── lib/
-        ├── screens/     # Ekranlar (Ana sayfa, Piyasa, Hisse Detay)
-        └── services/    # API bağlantı katmanı
+        ├── config.dart       # Uygulama ve backend konfigürasyonu
+        ├── data/             # Veri sağlayıcıları (TradingView, Yahoo)
+        ├── screens/          # Ekranlar (Ana Sayfa, Piyasa, Hisse Detay, Ayarlar)
+        └── services/         # API ve anahtar yönetim servisleri
 ```
 
-## Nasıl Çalışır
+## ⚡ Kurulum ve Çalıştırma
 
-1. Backend, Yahoo Finance'den BIST hisse verilerini çeker
-2. Flutter uygulaması bu verileri backend API üzerinden alır
-3. Kullanıcı portföyüne hisse ekleyip kâr/zarar takibi yapar
-4. AI asistan, Gemini API üzerinden hisse analizi ve borsa sorularını yanıtlar
-
-## Kurulum
-
-**Backend:**
+### 1. Backend Sunucusu
 ```bash
 cd backend
 pip install -r requirements.txt
-python -m uvicorn main:app --host 0.0.0.0 --port 8000
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-**Flutter:**
+### 2. Flutter Mobil Uygulaması
 ```bash
 cd mobile/borsa_takip
 flutter pub get
 flutter run
 ```
 
-> Gemini AI özelliği için `gemini_service.py` içine kendi API anahtarınızı eklemeniz gerekir.
+> **Not:** Kullanıcılar isterse Ayarlar ekranından kendi ücretsiz Gemini, Groq veya OpenRouter API anahtarlarını girebilir ya da doğrudan sunucu üzerindeki hazır AI altyapısını kullanabilirler.
 
-## Lisans
-
+## 📄 Lisans
 MIT

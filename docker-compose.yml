@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/portfolio.json:/app/portfolio.json
+    environment:
+      - GEMINI_KEY=${GEMINI_KEY:-}
+      - GROQ_KEY=${GROQ_KEY:-}
+      - OPENROUTER_KEY=${OPENROUTER_KEY:-}
+    restart: unless-stopped

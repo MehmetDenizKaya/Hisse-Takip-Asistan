@@ -56,6 +56,13 @@ class YahooProvider {
         grafikTimestamps = rawTs;
       }
 
+      // Tablo verileri varsa al
+      List<dynamic> tabloVerileri = [];
+      final rawTablo = data['tablo_verileri'];
+      if (rawTablo is List) {
+        tabloVerileri = rawTablo;
+      }
+
       return {
         'sembol': clean,
         'isim': data['isim'] ?? baseData?['isim'] ?? clean,
@@ -67,6 +74,7 @@ class YahooProvider {
         'hacim': (data['hacim'] as num?)?.toInt() ?? 0,
         'grafik_verileri': grafikVerileri,
         'grafik_timestamps': grafikTimestamps,
+        'tablo_verileri': tabloVerileri,
       };
     } catch (e) {
       AppLogger.error('YahooProvider hata ($clean)', e);

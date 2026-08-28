@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:workmanager/workmanager.dart';
 import '../../services/api_key_manager.dart';
+import '../../config.dart';
 
 final FlutterLocalNotificationsPlugin _notifPlugin = FlutterLocalNotificationsPlugin();
 
@@ -30,6 +31,11 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
   bool _keysObscured = true;
   bool _keysSaving = false;
 
+  // Sunucu / Backend controller
+  final _backendUrlCtrl = TextEditingController();
+  bool _isTestingConnection = false;
+  Map<String, dynamic>? _connectionTestResult;
+
   Timer? _periyodikTimer;
 
   @override
@@ -49,6 +55,9 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     _groqCtrl.text = ApiKeyManager.groqKey;
     _openRouterCtrl.text = ApiKeyManager.openRouterKey;
 
+    // Backend URL'i yükle
+    _backendUrlCtrl.text = ApiKeyManager.backendBaseUrl;
+
     _initNotifications();
     _updatePeriodicTimer();
   }
@@ -56,16 +65,24 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
   @override
   void dispose() {
     _periyodikTimer?.cancel();
+    ApiKeyManager.saveAllKeys(
+      _geminiCtrl.text,
+      _groqCtrl.text,
+      _openRouterCtrl.text,
+    );
     _geminiCtrl.dispose();
     _groqCtrl.dispose();
     _openRouterCtrl.dispose();
+    _backendUrlCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _initNotifications() async {
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const initSettings = InitializationSettings(android: androidInit);
-    await _notifPlugin.initialize(settings: initSettings);
+    try {
+      const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const initSettings = InitializationSettings(android: androidInit);
+      await _notifPlugin.initialize(settings: initSettings);
+    } catch (_) {}
   }
 
   void _updatePeriodicTimer() {
@@ -76,15 +93,19 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
         Duration(minutes: _seciliAralik),
         (_) => _showPeriodicNotification(),
       );
-      Workmanager().registerPeriodicTask(
-        'bildirim_gorevi_unique',
-        'bildirim_gorevi',
-        frequency: Duration(minutes: _seciliAralik < 15 ? 15 : _seciliAralik),
-        existingWorkPolicy: ExistingWorkPolicy.replace,
-        constraints: Constraints(networkType: NetworkType.not_required),
-      );
+      try {
+        Workmanager().registerPeriodicTask(
+          'bildirim_gorevi_unique',
+          'bildirim_gorevi',
+          frequency: Duration(minutes: _seciliAralik < 15 ? 15 : _seciliAralik),
+          existingWorkPolicy: ExistingWorkPolicy.replace,
+          constraints: Constraints(networkType: NetworkType.not_required),
+        );
+      } catch (_) {}
     } else {
-      Workmanager().cancelByUniqueName('bildirim_gorevi_unique');
+      try {
+        Workmanager().cancelByUniqueName('bildirim_gorevi_unique');
+      } catch (_) {}
     }
   }
 
@@ -146,6 +167,46 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     }
   }
 
+  Future<void> _testServerConnection() async {
+    final targetUrl = _backendUrlCtrl.text.trim();
+    if (targetUrl.isEmpty) return;
+
+    setState(() {
+      _isTestingConnection = true;
+      _connectionTestResult = null;
+    });
+
+    final res = await ApiKeyManager.testBackendConnection(targetUrl);
+
+    if (mounted) {
+      setState(() {
+        _isTestingConnection = false;
+        _connectionTestResult = res;
+      });
+    }
+  }
+
+  Future<void> _saveServerUrl() async {
+    final targetUrl = _backendUrlCtrl.text.trim();
+    await ApiKeyManager.setBackendUrl(targetUrl);
+    if (mounted) {
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.check_circle, color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Text('Sunucu adresi kaydedildi: ${ApiKeyManager.backendBaseUrl}'),
+            ],
+          ),
+          backgroundColor: const Color(0xFF00D4AA),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+  }
+
   Future<void> _onAiProviderChanged(String? newValue) async {
     if (newValue == null) return;
     setState(() => _selectedAi = newValue);
@@ -168,11 +229,15 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
           _buildPremiumAiSection(),
           const SizedBox(height: 24),
 
-          // ── 2. ÖZEL API ANAHTARLARI KUTUCUĞU (İsteğe Bağlı) ──
+          // ── 2. SUNUCU / BACKEND BAĞLANTISI KUTUCUĞU ──
+          _buildServerSection(),
+          const SizedBox(height: 24),
+
+          // ── 3. ÖZEL API ANAHTARLARI KUTUCUĞU (İsteğe Bağlı) ──
           _buildApiKeySection(),
           const SizedBox(height: 32),
 
-          // ── 3. BİLDİRİM AYARLARI ──
+          // ── 4. BİLDİRİM AYARLARI ──
           _buildHeading('Bildirim Ayarları'),
           _buildSwitchTile(
             'Her Güncellemede Bilgi Ver',
@@ -187,7 +252,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
 
           const SizedBox(height: 32),
 
-          // ── 4. FİYAT UYARILARI ──
+          // ── 5. FİYAT UYARILARI ──
           _buildHeading('Fiyat Uyarıları'),
           _buildSwitchTile(
             'Fiyat Uyarılarını Etkinleştir',
@@ -656,4 +721,189 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
           ),
         ],
       );
+
+  // ─────────────────────────────────────────────────────────────
+  // ── 2. SUNUCU / BACKEND BAĞLANTISI KUTUCUĞU ──────────────────
+  // ─────────────────────────────────────────────────────────────
+  Widget _buildServerSection() {
+    final bool isSuccess = _connectionTestResult?['success'] == true;
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xFF161B22),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFF30363D)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Başlık
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF38BDF8).withAlpha(30),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.dns_rounded, color: Color(0xFF38BDF8), size: 20),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Sunucu & Backend Bağlantısı',
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white),
+                    ),
+                    Text(
+                      'API, grafik ve yapay zeka sunucunuz',
+                      style: TextStyle(fontSize: 11, color: Colors.white54),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // URL Giriş Alanı
+          TextField(
+            controller: _backendUrlCtrl,
+            style: const TextStyle(fontSize: 13, color: Colors.white, fontFamily: 'monospace'),
+            decoration: InputDecoration(
+              labelText: 'Backend Sunucu Adresi (Base URL)',
+              labelStyle: const TextStyle(fontSize: 12, color: Color(0xFF38BDF8)),
+              hintText: 'http://192.168.1.7:8000',
+              hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+              prefixIcon: const Icon(Icons.link_rounded, color: Color(0xFF38BDF8), size: 18),
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.clear, size: 16, color: Colors.white30),
+                onPressed: () => setState(() => _backendUrlCtrl.clear()),
+              ),
+              filled: true,
+              fillColor: const Color(0xFF0D1117),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Color(0xFF30363D)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Color(0xFF30363D)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Color(0xFF38BDF8), width: 1.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Hızlı Ön Ayarlar (Presets)
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              _buildPresetChip('Wi-Fi PC (${kLocalDevUrl.replaceAll("http://", "")})', kLocalDevUrl),
+              _buildPresetChip('Emülatör (${kEmulatorDevUrl.replaceAll("http://", "")})', kEmulatorDevUrl),
+              _buildPresetChip('Canlı (${kProductionBaseUrl.replaceAll("https://", "")})', kProductionBaseUrl),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // Test & Kaydet Butonları
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _isTestingConnection ? null : _testServerConnection,
+                  icon: _isTestingConnection
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF38BDF8)),
+                        )
+                      : const Icon(Icons.network_check_rounded, size: 16),
+                  label: Text(_isTestingConnection ? 'Test Ediliyor...' : 'Bağlantıyı Test Et'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF38BDF8),
+                    side: const BorderSide(color: Color(0xFF38BDF8)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              ElevatedButton.icon(
+                onPressed: _saveServerUrl,
+                icon: const Icon(Icons.save_rounded, size: 16),
+                label: const Text('Kaydet'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF00D4AA),
+                  foregroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                ),
+              ),
+            ],
+          ),
+
+          // Test Sonucu Bildirimi
+          if (_connectionTestResult != null) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: isSuccess ? const Color(0xFF00D4AA).withAlpha(25) : const Color(0xFFFF4B4B).withAlpha(25),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: isSuccess ? const Color(0xFF00D4AA).withAlpha(80) : const Color(0xFFFF4B4B).withAlpha(80),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    isSuccess ? Icons.check_circle_rounded : Icons.error_outline_rounded,
+                    color: isSuccess ? const Color(0xFF00D4AA) : const Color(0xFFFF4B4B),
+                    size: 18,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _connectionTestResult!['message']?.toString() ?? '',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: isSuccess ? const Color(0xFF00D4AA) : const Color(0xFFFF4B4B),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPresetChip(String label, String url) {
+    final bool isSelected = _backendUrlCtrl.text.trim() == url;
+    return ActionChip(
+      label: Text(label, style: TextStyle(fontSize: 10, color: isSelected ? Colors.black : Colors.white70)),
+      backgroundColor: isSelected ? const Color(0xFF38BDF8) : const Color(0xFF0D1117),
+      side: BorderSide(color: isSelected ? const Color(0xFF38BDF8) : const Color(0xFF30363D)),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+      onPressed: () {
+        setState(() {
+          _backendUrlCtrl.text = url;
+          _connectionTestResult = null;
+        });
+      },
+    );
+  }
 }
+

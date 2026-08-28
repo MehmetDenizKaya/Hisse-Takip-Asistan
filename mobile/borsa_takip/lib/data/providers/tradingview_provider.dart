@@ -1,17 +1,17 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../../config.dart';
+import '../../services/api_key_manager.dart';
 import '../../utils/app_logger.dart';
 
 /// TradingView verilerini çeker:
-/// 1) Önce yerel backend'i dener ($kBackendBaseUrl/market).
+/// 1) Önce yerel backend'i dener (${ApiKeyManager.backendBaseUrl}/market).
 /// 2) Backend kapalı veya erişilemezse doğrudan TradingView Scanner API'sine bağlanır.
 class TradingViewProvider {
   Future<Map<String, dynamic>> fetchTradingViewData() async {
     // 1. Öncelik: Backend Proxy
     try {
-      final url = Uri.parse('$kBackendBaseUrl/market');
-      final response = await http.get(url).timeout(const Duration(seconds: 4));
+      final url = Uri.parse('${ApiKeyManager.backendBaseUrl}/market');
+      final response = await http.get(url).timeout(const Duration(seconds: 3));
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -83,30 +83,5 @@ class TradingViewProvider {
     AppLogger.info('Piyasa verileri doğrudan TradingView üzerinden alındı (${result.length} hisse)');
     return result;
   }
-
-  Future<List<dynamic>> fetchTopGainers({int limit = 50}) async {
-    final all = await fetchTradingViewData();
-    final list = all.values.toList();
-    list.sort((a, b) => ((b['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0)
-        .compareTo((a['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0));
-    return list.take(limit).toList();
-  }
-
-  Future<List<dynamic>> fetchTopLosers({int limit = 50}) async {
-    final all = await fetchTradingViewData();
-    final list = all.values.toList();
-    list.sort((a, b) => ((a['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0)
-        .compareTo((b['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0));
-    return list.take(limit).toList();
-  }
-
-  Future<List<dynamic>> searchMarket(String query) async {
-    final all = await fetchTradingViewData();
-    final q = query.toLowerCase();
-    return all.values.where((item) {
-      final s = item['sembol'].toString().toLowerCase();
-      final n = item['isim'].toString().toLowerCase();
-      return s.contains(q) || n.contains(q);
-    }).toList();
-  }
 }
+

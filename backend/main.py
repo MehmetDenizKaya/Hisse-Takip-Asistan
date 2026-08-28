@@ -10,8 +10,10 @@ import requests
 import yfinance as yf
 import json
 import os
+import math
 import datetime
 import ai_service as ai
+import indicators
 
 app = FastAPI(title="Borsa Takip API", version="1.0.0")
 
@@ -57,20 +59,31 @@ class HisseEkle(BaseModel):
 class HisseSil(BaseModel):
     sembol: str
 
-# --- TradingView Scanner ---
+# --- TradingView Scanner & Stock Cache ---
 TV_CACHE = {"data": None, "time": None}
+STOCK_CACHE = {}  # key -> (data, datetime)
 
 def tum_market_verisini_getir():
-    """TradingView kullanarak tüm BIST hisselerini saniyesinde çeker (15s önbellekli)"""
+    """TradingView kullanarak tüm BIST hisselerini saniyesinde çeker (30s önbellekli)"""
     global TV_CACHE
     now = datetime.datetime.now()
     if TV_CACHE["data"] and TV_CACHE["time"]:
-        if (now - TV_CACHE["time"]).total_seconds() < 15:
+        if (now - TV_CACHE["time"]).total_seconds() < 30:
             return TV_CACHE["data"]
             
     url = "https://scanner.tradingview.com/turkey/scan"
     payload = {
-        "columns": ["name", "description", "close", "change"],
+        "columns": [
+            "name",
+            "description",
+            "close",
+            "change",
+            "price_earnings_ttm",
+            "price_book_fq",
+            "market_cap_basic",
+            "earnings_per_share_basic_ttm",
+            "sector"
+        ],
         "filter": [{"left": "type", "operation": "equal", "right": "stock"}],
         "sort": {"sortBy": "change", "sortOrder": "desc"},
         "options": {"lang": "tr"}
@@ -90,12 +103,22 @@ def tum_market_verisini_getir():
                 isim = d[1]
                 fiyat = float(d[2]) if d[2] is not None else 0.0
                 degisim = float(d[3]) if d[3] is not None else 0.0
+                fk = float(d[4]) if len(d) > 4 and d[4] is not None else 0.0
+                pddd = float(d[5]) if len(d) > 5 and d[5] is not None else 0.0
+                mcap = float(d[6]) if len(d) > 6 and d[6] is not None else 0.0
+                eps = float(d[7]) if len(d) > 7 and d[7] is not None else 0.0
+                sektor = str(d[8]) if len(d) > 8 and d[8] is not None else ""
                 
                 sonuc[sembol] = {
                     "sembol": sembol,
                     "isim": isim,
                     "son_fiyat": round(fiyat, 2),
-                    "degisim_yuzdesi": round(degisim, 2)
+                    "degisim_yuzdesi": round(degisim, 2),
+                    "fk_orani": round(fk, 2) if fk > 0 else 0.0,
+                    "pddd_orani": round(pddd, 2) if pddd > 0 else 0.0,
+                    "piyasa_degeri": mcap,
+                    "hisse_basi_kar": round(eps, 2),
+                    "sektor": sektor
                 }
                 
         TV_CACHE["data"] = sonuc
@@ -116,7 +139,15 @@ def _clean_num(val, default=0.0):
         return default
 
 def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = "1d"):
-    """Yahoo Finance'den veri çek (NaN korumalı ve TradingView fallback'li)"""
+    """Yahoo Finance'den veri çek (NaN korumalı, TTL önbellekli ve TradingView fallback'li)"""
+    global STOCK_CACHE
+    cache_key = f"{sembol}_{range_val}_{interval_val}"
+    now = datetime.datetime.now()
+    if cache_key in STOCK_CACHE:
+        cached_data, cached_time = STOCK_CACHE[cache_key]
+        if (now - cached_time).total_seconds() < 45:
+            return cached_data
+
     market_data = tum_market_verisini_getir()
     tv_info = market_data.get(sembol, {})
 
@@ -125,7 +156,12 @@ def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = 
         history = ticker.history(period=range_val, interval=interval_val)
 
         if history.empty and range_val in ["1d", "5d", "7d"]:
-            history = ticker.history(period="1mo", interval=interval_val)
+            history = ticker.history(period="5d", interval=interval_val)
+
+        # 1 günlük saatlik veri istendiğinde son seans gününe filtrele
+        if range_val == "1d" and not history.empty:
+            last_date = history.index[-1].date()
+            history = history[history.index.date == last_date]
 
         # NaN içeren satırları temizle
         if not history.empty and "Close" in history.columns:
@@ -144,7 +180,8 @@ def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = 
                     "dusuk": _clean_num(tv_info.get("son_fiyat")),
                     "hacim": 0,
                     "grafik_verileri": [],
-                    "grafik_timestamps": []
+                    "grafik_timestamps": [],
+                    "tablo_verileri": []
                 }
             return None
 
@@ -168,15 +205,17 @@ def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = 
         except:
             isim = tv_info.get("isim") or sembol.replace(".IS", "")
 
-        last_open = _clean_num(history["Open"].iloc[-1]) if "Open" in history.columns else son_fiyat
-        last_high = _clean_num(history["High"].iloc[-1]) if "High" in history.columns else son_fiyat
-        last_low = _clean_num(history["Low"].iloc[-1]) if "Low" in history.columns else son_fiyat
-        last_vol = int(history["Volume"].iloc[-1]) if "Volume" in history.columns and not math.isnan(history["Volume"].iloc[-1]) else 0
+        last_open = _clean_num(history["Open"].iloc[0]) if "Open" in history.columns else son_fiyat
+        last_high = _clean_num(history["High"].max()) if "High" in history.columns else son_fiyat
+        last_low = _clean_num(history["Low"].min()) if "Low" in history.columns else son_fiyat
+        last_vol = int(history["Volume"].sum()) if "Volume" in history.columns and not math.isnan(history["Volume"].sum()) else 0
 
         grafik_verileri = []
         grafik_timestamps = []
         tablo_verileri = []
         prev_fiyat = None
+
+        tr_tz = datetime.timezone(datetime.timedelta(hours=3))
 
         for idx, row in history.iterrows():
             fiyat = _clean_num(row["Close"])
@@ -199,9 +238,11 @@ def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = 
                 prev_fiyat = fiyat
 
                 try:
-                    dt = datetime.datetime.fromtimestamp(ts)
+                    dt = datetime.datetime.fromtimestamp(ts, tz=tr_tz)
                     if range_val == "1d":
-                        t_str = dt.strftime("%H:%M")
+                        row_idx = len(grafik_verileri) - 1
+                        hour_val = min(18, 10 + row_idx)
+                        t_str = f"{hour_val:02d}:30"
                     elif range_val in ["5d", "7d"]:
                         t_str = dt.strftime("%d.%m %H:%M")
                     else:
@@ -220,38 +261,104 @@ def hisse_verisi_getir(sembol: str, range_val: str = "1mo", interval_val: str = 
                     "degisim": deg
                 })
 
+        # Zengin Finansal ve Temel İstatistikler
+        info_dict = {}
+        try:
+            info_dict = ticker.info or {}
+        except Exception:
+            info_dict = {}
+
+        onceki_kapanis = _clean_num(
+            info_dict.get("previousClose")
+            or (history["Close"].iloc[-2] if len(history) > 1 else son_fiyat)
+        )
+        hafta_52_en_yuksek = _clean_num(info_dict.get("fiftyTwoWeekHigh"))
+        hafta_52_en_dusuk = _clean_num(info_dict.get("fiftyTwoWeekLow"))
+        piyasa_degeri = info_dict.get("marketCap") or tv_info.get("piyasa_degeri") or 0
+        hisse_basi_kar = _clean_num(info_dict.get("trailingEps") or tv_info.get("hisse_basi_kar"))
+        fk_orani = _clean_num(
+            info_dict.get("trailingPE")
+            or info_dict.get("forwardPE")
+            or tv_info.get("fk_orani")
+        )
+        if fk_orani == 0.0 and son_fiyat > 0 and hisse_basi_kar > 0:
+            fk_orani = round(son_fiyat / hisse_basi_kar, 2)
+
+        pddd_orani = _clean_num(info_dict.get("priceToBook") or tv_info.get("pddd_orani"))
+        ortalama_hacim = int(info_dict.get("averageVolume") or info_dict.get("averageVolume10days") or 0)
+        div_raw = info_dict.get("dividendYield")
+        temettu_verimi = _clean_num(float(div_raw) * 100 if div_raw else 0.0)
+        sektor = str(info_dict.get("sector") or tv_info.get("sektor") or "")
+        endustri = str(info_dict.get("industry") or "")
+
+        # Kantitatif Teknik İndikatörler ve Mum Formasyonları
+        teknik_analiz = indicators.full_teknik_analiz_yap(history, son_fiyat=son_fiyat)
+
         return {
             "sembol": sembol,
             "isim": isim,
             "son_fiyat": son_fiyat,
             "degisim_yuzdesi": degisim_yuzdesi,
             "acilis": last_open,
+            "onceki_kapanis": onceki_kapanis,
             "yuksek": last_high,
             "dusuk": last_low,
             "hacim": last_vol,
+            "ortalama_hacim": ortalama_hacim,
+            "hafta_52_en_yuksek": hafta_52_en_yuksek,
+            "hafta_52_en_dusuk": hafta_52_en_dusuk,
+            "piyasa_degeri": piyasa_degeri,
+            "fk_orani": fk_orani,
+            "pddd_orani": pddd_orani,
+            "hisse_basi_kar": hisse_basi_kar,
+            "temettu_verimi": temettu_verimi,
+            "sektor": sektor,
+            "endustri": endustri,
+            "teknik_analiz": teknik_analiz,
             "grafik_verileri": grafik_verileri,
             "grafik_timestamps": grafik_timestamps,
             "tablo_verileri": tablo_verileri
         }
+        STOCK_CACHE[cache_key] = (sonuc, now)
+        return sonuc
     except Exception as e:
         print(f"Hisse Veri Hatası ({sembol}): {e}")
         if tv_info:
-            return {
+            fallback_res = {
                 "sembol": sembol,
                 "isim": tv_info.get("isim", sembol.replace(".IS", "")),
                 "son_fiyat": _clean_num(tv_info.get("son_fiyat")),
                 "degisim_yuzdesi": _clean_num(tv_info.get("degisim_yuzdesi")),
                 "acilis": _clean_num(tv_info.get("son_fiyat")),
+                "onceki_kapanis": _clean_num(tv_info.get("son_fiyat")),
                 "yuksek": _clean_num(tv_info.get("son_fiyat")),
                 "dusuk": _clean_num(tv_info.get("son_fiyat")),
                 "hacim": 0,
+                "ortalama_hacim": 0,
+                "hafta_52_en_yuksek": 0.0,
+                "hafta_52_en_dusuk": 0.0,
+                "piyasa_degeri": 0,
+                "fk_orani": 0.0,
+                "pddd_orani": 0.0,
+                "hisse_basi_kar": 0.0,
+                "temettu_verimi": 0.0,
+                "sektor": "",
+                "endustri": "",
                 "grafik_verileri": [],
                 "grafik_timestamps": [],
                 "tablo_verileri": []
             }
+            STOCK_CACHE[cache_key] = (fallback_res, now)
+            return fallback_res
         return None
 
 # ==================== ENDPOINTS ====================
+
+@app.on_event("startup")
+def startup_prewarm():
+    """Sunucu başlar başlamaz piyasa verisini arka planda önbelleğe alır"""
+    import threading
+    threading.Thread(target=tum_market_verisini_getir, daemon=True).start()
 
 @app.get("/")
 def root():
@@ -481,10 +588,28 @@ def ai_sohbet(istek: AiChatIstek, request: Request):
             sembol += ".IS"
         veri = hisse_verisi_getir(sembol)
         if veri:
+            teknik = veri.get("teknik_analiz") or {}
+            mum_str = ", ".join(teknik.get("mum_formasyonlari", [])) if isinstance(teknik.get("mum_formasyonlari"), list) else "-"
+            macd_data = teknik.get("macd") or {}
+            sma_data = teknik.get("hareketli_ortalamalar") or {}
+            pivot_data = teknik.get("pivotlar") or {}
+
             hisse_bilgi = (
-                f"\nHisse: {veri['isim']} ({sembol})"
-                f" | Fiyat: {veri['son_fiyat']} TL"
-                f" | Değişim: %{veri['degisim_yuzdesi']}"
+                f"Hisse: {veri.get('isim', sembol)} ({sembol})\n"
+                f"Son Fiyat: {veri.get('son_fiyat')} TL\n"
+                f"Günlük Değişim: %{veri.get('degisim_yuzdesi')}\n"
+                f"Açılış: {veri.get('acilis')} TL | Önceki Kapanış: {veri.get('onceki_kapanis')} TL\n"
+                f"Gün İçi Aralık: {veri.get('dusuk')} - {veri.get('yuksek')} TL\n"
+                f"Günlük Hacim: {veri.get('hacim')} | 10G Ort. Hacim: {veri.get('ortalama_hacim')}\n"
+                f"52 Haftalık Aralık: {veri.get('hafta_52_en_dusuk')} - {veri.get('hafta_52_en_yuksek')} TL\n"
+                f"F/K: {veri.get('fk_orani')} | PD/DD: {veri.get('pddd_orani')} | EPS: {veri.get('hisse_basi_kar')}\n"
+                f"Sektör: {veri.get('sektor')} | Endüstri: {veri.get('endustri')}\n"
+                f"─── KANTİTATİF TEKNİK İNDİKATÖRLER & MUMLAR ───\n"
+                f"RSI (14 Periyot): {teknik.get('rsi')}\n"
+                f"MACD Sinyali: {macd_data.get('kesisim')} (MACD: {macd_data.get('macd')}, Sinyal: {macd_data.get('signal')})\n"
+                f"Hareketli Ortalamalar Trendi: {sma_data.get('trend')} (SMA20: {sma_data.get('sma20')} TL, SMA50: {sma_data.get('sma50')} TL)\n"
+                f"Tespit Edilen Mum Formasyonları: {mum_str}\n"
+                f"Pivot & Destek/Direnç Seviyeleri: Pivot={pivot_data.get('pivot')} TL, R1 Direnç={pivot_data.get('r1_direnc')} TL, R2 Direnç={pivot_data.get('r2_direnc')} TL, S1 Destek={pivot_data.get('s1_destek')} TL, S2 Destek={pivot_data.get('s2_destek')} TL"
             )
 
     try:

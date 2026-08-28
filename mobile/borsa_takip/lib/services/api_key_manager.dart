@@ -1,8 +1,12 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 import '../config.dart';
 
 class ApiKeyManager {
   static late SharedPreferences _prefs;
+
+  // ── Sunucu / Backend Adresi ──
+  static String _backendUrl = '';
 
   // ── Bildirim ayarları ──
   static int _notificationInterval = 15;
@@ -23,6 +27,9 @@ class ApiKeyManager {
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
 
+    // Backend URL'i yükle (yoksa config.dart'taki varsayılan)
+    _backendUrl = _prefs.getString('backend_base_url') ?? kDefaultBackendBaseUrl;
+
     // Bildirim ayarları
     _notificationInterval = _prefs.getInt('notif_interval') ?? 15;
     _notifyOnUpdate = _prefs.getBool('notif_update') ?? false;
@@ -37,6 +44,63 @@ class ApiKeyManager {
     _geminiKey = _prefs.getString('api_key_gemini') ?? '';
     _groqKey = _prefs.getString('api_key_groq') ?? '';
     _openRouterKey = _prefs.getString('api_key_openrouter') ?? '';
+  }
+
+  // ── Backend URL Getter / Setter / Tester ──
+  static String get backendBaseUrl {
+    if (_backendUrl.isEmpty) {
+      return kDefaultBackendBaseUrl;
+    }
+    return _backendUrl;
+  }
+
+  static Future<void> setBackendUrl(String url) async {
+    var cleanUrl = url.trim();
+    while (cleanUrl.endsWith('/')) {
+      cleanUrl = cleanUrl.substring(0, cleanUrl.length - 1);
+    }
+    if (cleanUrl.isEmpty) {
+      cleanUrl = kDefaultBackendBaseUrl;
+    }
+    _backendUrl = cleanUrl;
+    await _prefs.setString('backend_base_url', _backendUrl);
+  }
+
+  /// Sunucu bağlantısını test eder ve yanıt süresini döndürür
+  static Future<Map<String, dynamic>> testBackendConnection(String targetUrl) async {
+    var cleanUrl = targetUrl.trim();
+    while (cleanUrl.endsWith('/')) {
+      cleanUrl = cleanUrl.substring(0, cleanUrl.length - 1);
+    }
+    if (cleanUrl.isEmpty) cleanUrl = kDefaultBackendBaseUrl;
+
+    final stopwatch = Stopwatch()..start();
+    try {
+      final uri = Uri.parse('$cleanUrl/');
+      final response = await http.get(uri).timeout(const Duration(seconds: 4));
+      stopwatch.stop();
+
+      if (response.statusCode == 200) {
+        return {
+          'success': true,
+          'latencyMs': stopwatch.elapsedMilliseconds,
+          'message': 'Bağlantı Başarılı (${stopwatch.elapsedMilliseconds} ms)',
+        };
+      } else {
+        return {
+          'success': false,
+          'latencyMs': stopwatch.elapsedMilliseconds,
+          'message': 'Sunucu yanıt verdi ama HTTP ${response.statusCode} döndü',
+        };
+      }
+    } catch (e) {
+      stopwatch.stop();
+      return {
+        'success': false,
+        'latencyMs': stopwatch.elapsedMilliseconds,
+        'message': 'Bağlantı kurulamadı: $e',
+      };
+    }
   }
 
   // ── Seçili AI Motoru Getter / Setter ──

@@ -25,10 +25,12 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
 
   // Grafik Filtreleri
   String _seciliAralik = '1d';
+  String _aktifGrafikAralik = '1d';
   String _seciliInterval = '1h';
+  bool _grafikYukleniyor = false;
 
   final List<Map<String, String>> _filtreler = [
-    {'label': '1G', 'range': '1d', 'interval': '15m'},
+    {'label': '1G', 'range': '1d', 'interval': '1h'},
     {'label': '7G', 'range': '7d', 'interval': '1h'},
     {'label': '1A', 'range': '1mo', 'interval': '1d'},
     {'label': '6A', 'range': '6mo', 'interval': '1d'},
@@ -39,8 +41,22 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
   void initState() {
     super.initState();
     _tabCtrl = TabController(length: 2, vsync: this);
+    _tabCtrl.addListener(_onTabChanged);
     AppLogger.info('Hisse detay açıldı: ${widget.sembol} (${widget.isim})');
     _loadAll();
+  }
+
+  void _onTabChanged() {
+    if (_tabCtrl.index == 1 && _aiTahmin == null && !_aiLoading) {
+      _loadAi();
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabCtrl.removeListener(_onTabChanged);
+    _tabCtrl.dispose();
+    super.dispose();
   }
 
   Future<void> _loadAll() async {
@@ -53,9 +69,12 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
       );
       setState(() {
         _detay = d;
+        _aktifGrafikAralik = _seciliAralik;
         _loading = false;
       });
-      if (_aiTahmin == null) _loadAi();
+      if (_tabCtrl.index == 1 && _aiTahmin == null) {
+        _loadAi();
+      }
     } catch (_) {
       setState(() => _loading = false);
     }
@@ -77,6 +96,37 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
         _aiHata = e.toString();
         _aiLoading = false;
       });
+    }
+  }
+
+  Future<void> _onRangeChanged(String range, String interval) async {
+    if (_seciliAralik == range || _grafikYukleniyor) return;
+    setState(() {
+      _seciliAralik = range;
+      _seciliInterval = interval;
+      _grafikYukleniyor = true;
+    });
+
+    try {
+      final d = await ApiService.getStockDetail(
+        widget.sembol,
+        range: range,
+        interval: interval,
+      );
+      if (mounted) {
+        setState(() {
+          _detay = d;
+          _aktifGrafikAralik = range;
+          _grafikYukleniyor = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _grafikYukleniyor = false;
+        });
+      }
+      AppLogger.error('Grafik aralık verisi çekilemedi: $e');
     }
   }
 
@@ -119,7 +169,7 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
                 unselectedLabelColor: Colors.white38,
                 tabs: const [
                   Tab(text: 'DETAYLAR'),
-                  Tab(text: 'AI ANALİZ'),
+                  Tab(text: 'AI ANALIZ'),
                 ],
               ),
             ],
@@ -135,10 +185,11 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
                 DetayIcerik(
                   detay: _detay!,
                   onRefresh: _loadAll,
-                  selectedRange: _seciliAralik,
+                  selectedRange: _aktifGrafikAralik,
                 ),
                 AiContent(
                   sembol: widget.sembol,
+                  detay: _detay,
                   aiYukleniyor: _aiLoading,
                   aiTahmini: _aiTahmin,
                   aiHata: _aiHata,
@@ -160,11 +211,7 @@ class _HisseDetayEkraniState extends State<HisseDetayEkrani> with SingleTickerPr
           return InkWell(
             onTap: () {
               AppLogger.info('Grafik aralığı değiştirildi: ${f['label']} (range: ${f['range']}, interval: ${f['interval']})');
-              setState(() {
-                _seciliAralik = f['range']!;
-                _seciliInterval = f['interval']!;
-              });
-              _loadAll();
+              _onRangeChanged(f['range']!, f['interval']!);
             },
             borderRadius: BorderRadius.circular(8),
             child: Container(

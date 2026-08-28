@@ -4,11 +4,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import '../data/providers/tradingview_provider.dart';
 import '../data/providers/yahoo_provider.dart';
-import '../config.dart';
 import 'api_key_manager.dart';
 
 class ApiService {
   static const String portfolioKey = 'borsa_takip_portfolio';
+  static const String dailyMarketJsonCacheKey = 'daily_market_data_json';
+  static const String dailyMarketLastDateKey = 'daily_market_last_date';
+  static const String dailyMarketLastTimeKey = 'daily_market_last_time';
 
   static final TradingViewProvider _tvProvider = TradingViewProvider();
   static final YahooProvider _yahooProvider = YahooProvider();
@@ -29,27 +31,117 @@ class ApiService {
     await prefs.setString(portfolioKey, json.encode(items));
   }
 
-  // --- OTONOM TRADINGVIEW TARAYICISI ---
-  static Map<String, dynamic>? _tvCache;
-  static DateTime? _tvCacheTime;
+  // --- GÜNLÜK OTOMATİK TARAMA & YEREL JSON ÖNBELLEĞİ ---
+  static Map<String, dynamic>? _memoryCache;
 
-  static Future<Map<String, dynamic>> _getTradingViewData() async {
-    if (_tvCache != null && _tvCacheTime != null) {
-      if (DateTime.now().difference(_tvCacheTime!).inSeconds < 15) {
-        return _tvCache!;
-      }
+  /// Yerel hafızadaki JSON piyasa verisini okur
+  static Future<Map<String, dynamic>> _readDailyJsonCache() async {
+    if (_memoryCache != null && _memoryCache!.isNotEmpty) {
+      return _memoryCache!;
     }
     try {
-      _tvCache = await _tvProvider.fetchTradingViewData();
-      _tvCacheTime = DateTime.now();
-      AppLogger.network(
-        'TradingView tarama tamamlandı → ${_tvCache!.length} hisse bulundu',
-      );
-      return _tvCache!;
+      final prefs = await SharedPreferences.getInstance();
+      final String? jsonStr = prefs.getString(dailyMarketJsonCacheKey);
+      if (jsonStr != null && jsonStr.isNotEmpty) {
+        final decoded = json.decode(jsonStr) as Map<String, dynamic>;
+        _memoryCache = decoded;
+        AppLogger.info('Piyasa verileri yerel JSON dosyasından okundu (${decoded.length} hisse)');
+        return decoded;
+      }
     } catch (e) {
-      AppLogger.error('TradingView tarama hatası', e);
-      return _tvCache ?? {};
+      AppLogger.error('Yerel JSON okuma hatası', e);
     }
+    return {};
+  }
+
+  /// Piyasa verilerini yerel JSON dosyasına / hafızasına kaydeder
+  static Future<void> _writeDailyJsonCache(
+    Map<String, dynamic> data,
+    String todayDate,
+    DateTime scanTime,
+  ) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final jsonStr = json.encode(data);
+      await prefs.setString(dailyMarketJsonCacheKey, jsonStr);
+      await prefs.setString(dailyMarketLastDateKey, todayDate);
+      await prefs.setString(dailyMarketLastTimeKey, scanTime.toIso8601String());
+      _memoryCache = data;
+      AppLogger.info('Piyasa verileri yerel JSON dosyasına kaydedildi (${data.length} hisse, Tarih: $todayDate)');
+    } catch (e) {
+      AppLogger.error('Yerel JSON yazma hatası', e);
+    }
+  }
+
+  /// Günün ilk açılışında otomatik tarama yapar ve JSON'a kaydeder.
+  /// Aynı gün içindeki sonraki açılışlarda anında yerel JSON'dan getirir.
+  static Future<Map<String, dynamic>> getDailyMarketData({
+    bool forceRefresh = false,
+  }) async {
+    final now = DateTime.now();
+    final todayDate = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+
+    final prefs = await SharedPreferences.getInstance();
+    final String? lastScanDate = prefs.getString(dailyMarketLastDateKey);
+
+    // Aynı gün içindeysek ve zorunlu yenileme istenmediyse yerel JSON'dan oku
+    if (!forceRefresh && lastScanDate == todayDate) {
+      final cachedData = await _readDailyJsonCache();
+      if (cachedData.isNotEmpty) {
+        return cachedData;
+      }
+    }
+
+    // Günün ilk açılışı veya zorunlu yenileme: Canlı tarama yap
+    AppLogger.info(forceRefresh
+        ? 'Kullanıcı isteği ile canlı piyasa taraması başlatılıyor...'
+        : 'Günün ilk açılışı ($todayDate): Canlı piyasa taraması başlatılıyor...');
+
+    try {
+      final freshData = await _tvProvider.fetchTradingViewData();
+      if (freshData.isNotEmpty) {
+        await _writeDailyJsonCache(freshData, todayDate, now);
+        return freshData;
+      }
+    } catch (e) {
+      AppLogger.error('Piyasa tarama hatası, yerel JSON yedeğine dönülüyor', e);
+    }
+
+    // Ağ hatası durumunda varsa önceki JSON yedeğini kullan
+    final fallbackCache = await _readDailyJsonCache();
+    if (fallbackCache.isNotEmpty) {
+      return fallbackCache;
+    }
+
+    return {};
+  }
+
+  /// Son günlük tarama bilgilerini döner
+  static Future<Map<String, dynamic>> getLastDailyScanInfo() async {
+    final prefs = await SharedPreferences.getInstance();
+    final date = prefs.getString(dailyMarketLastDateKey) ?? '';
+    final timeStr = prefs.getString(dailyMarketLastTimeKey);
+    final now = DateTime.now();
+    final todayDate = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+
+    DateTime? time;
+    if (timeStr != null) {
+      try {
+        time = DateTime.parse(timeStr);
+      } catch (_) {}
+    }
+
+    final cache = await _readDailyJsonCache();
+    return {
+      'date': date,
+      'time': time,
+      'isToday': date == todayDate,
+      'count': cache.length,
+    };
+  }
+
+  static Future<Map<String, dynamic>> _getTradingViewData() async {
+    return await getDailyMarketData();
   }
 
   // --- PORTFÖY ENDPOINTLERİ ---
@@ -158,13 +250,15 @@ class ApiService {
   static Future<void> removeFromPortfolio(String s) => removePortfolioItem(s);
 
   // --- MARKET ENDPOINTLERİ ---
-  static Future<List<dynamic>> getTopGainers() async {
-    final tvData = await _getTradingViewData();
-    var list = tvData.values.toList();
-    AppLogger.info('Piyasa taraması: toplam ${list.length} hisse');
-    
-    // Yalnızca yükselen (pozitif değişimli) hisseleri al
-    final gainers = list.where((item) {
+
+  /// Günlük yerel JSON'dan yükselenleri, düşenleri ve tüm hisseleri tek seferde ayrıştırıp döner
+  static Future<Map<String, List<dynamic>>> getMarketOverview({
+    bool forceRefresh = false,
+  }) async {
+    final tvData = await getDailyMarketData(forceRefresh: forceRefresh);
+    final all = tvData.values.toList();
+
+    final gainers = all.where((item) {
       final degisim = (item['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0;
       return degisim > 0;
     }).toList();
@@ -174,11 +268,32 @@ class ApiService {
         (a['degisim_yuzdesi'] as num).toDouble(),
       ),
     );
-    return gainers.isNotEmpty ? gainers : list.take(50).toList();
+
+    final losers = all.where((item) {
+      final degisim = (item['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0;
+      return degisim < 0;
+    }).toList();
+
+    losers.sort((a, b) {
+      double cA = (a['degisim_yuzdesi'] as num).toDouble();
+      double cB = (b['degisim_yuzdesi'] as num).toDouble();
+      return cA.compareTo(cB);
+    });
+
+    return {
+      'gainers': gainers,
+      'losers': losers,
+      'all': all,
+    };
   }
 
-  static Future<List<dynamic>> getTopLosers() async {
-    final tvData = await _getTradingViewData();
+  static Future<List<dynamic>> getTopGainers({bool forceRefresh = false}) async {
+    final overview = await getMarketOverview(forceRefresh: forceRefresh);
+    return overview['gainers']!;
+  }
+
+  static Future<List<dynamic>> getTopLosers({bool forceRefresh = false}) async {
+    final tvData = await getDailyMarketData(forceRefresh: forceRefresh);
     var list = tvData.values.toList();
     
     // Yalnızca düşen (negatif değişimli) hisseleri al
@@ -192,7 +307,7 @@ class ApiService {
       double cB = (b['degisim_yuzdesi'] as num).toDouble();
       return cA.compareTo(cB);
     });
-    return losers.isNotEmpty ? losers : list.take(50).toList();
+    return losers;
   }
 
   static Future<List<dynamic>> searchMarket(String query) async {
@@ -249,11 +364,11 @@ class ApiService {
     final cleanSembol = sembol.replaceAll('.IS', '').toUpperCase();
     AppLogger.ai('AI analiz isteği backend\'e gönderiliyor: $cleanSembol');
     try {
-      final url = Uri.parse('$kBackendBaseUrl/ai-prediction/$cleanSembol');
+      final url = Uri.parse('${ApiKeyManager.backendBaseUrl}/ai-prediction/$cleanSembol');
       final response = await http.get(
         url,
         headers: {...ApiKeyManager.aiKeyHeaders},
-      ).timeout(const Duration(seconds: 30));
+      ).timeout(const Duration(seconds: 45));
 
       if (response.statusCode != 200) {
         String errorMsg = 'Backend AI hatası: ${response.statusCode}';
@@ -284,7 +399,7 @@ class ApiService {
   ]) async {
     AppLogger.ai('AI chat isteği backend\'e gönderiliyor');
     try {
-      final url = Uri.parse('$kBackendBaseUrl/ai-chat');
+      final url = Uri.parse('${ApiKeyManager.backendBaseUrl}/ai-chat');
       final response = await http
           .post(
             url,
@@ -294,7 +409,7 @@ class ApiService {
             },
             body: json.encode({'soru': soru, 'sembol': sembol}),
           )
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 45));
 
       if (response.statusCode != 200) {
         String errorMsg = 'Backend AI hatası: ${response.statusCode}';

@@ -1,6 +1,8 @@
 # ai_service.py
-# Multi-provider AI servisi: Gemini → Groq → OpenRouter fallback zinciri
-# Header'dan gelen key'ler varsa onları kullanır, yoksa settings.py'deki default'lara döner.
+# ══════════════════════════════════════════════════════════════════════════════
+# Multi-Provider AI Servisi: Gemini → Groq → OpenRouter Fallback Zinciri
+# Header'dan gelen özel key'leri önceliklendirir, yoksa settings.py default'larına döner.
+# ══════════════════════════════════════════════════════════════════════════════
 
 import json
 import google.generativeai as genai
@@ -8,60 +10,101 @@ import requests
 import settings
 
 
-# ─── PROMPT ─────────────────────────────────────────────────────────────
+# ─── PROMPT OLUŞTURUCULAR ───────────────────────────────────────────────────
+
 def _build_prediction_prompt(sembol: str, veri: dict | None = None) -> str:
-    context = f"SYMBOL: {sembol}"
+    """Yatırımcı odaklı, düşük token tüketimli ve net hisse analiz promptu."""
+    context_lines = [f"HISSE: {sembol}"]
     if veri:
-        context += (
-            f"\nPRICE: {veri.get('son_fiyat', '-')}"
-            f"\nCHANGE %: {veri.get('degisim_yuzdesi', '-')}"
-            f"\nHIGH: {veri.get('yuksek', '-')}"
-            f"\nLOW: {veri.get('dusuk', '-')}"
-            f"\nVOL: {veri.get('hacim', '-')}"
-        )
+        if veri.get("isim"):
+            context_lines.append(f"Şirket: {veri.get('isim')}")
+        if veri.get("son_fiyat"):
+            context_lines.append(f"Fiyat: {veri.get('son_fiyat')} TL (Günlük Değişim: %{veri.get('degisim_yuzdesi', 0)})")
+        if veri.get("dusuk") and veri.get("yuksek"):
+            context_lines.append(f"Gün İçi: {veri.get('dusuk')} - {veri.get('yuksek')} TL")
+        if veri.get("hafta_52_en_yuksek") and veri.get("hafta_52_en_dusuk"):
+            context_lines.append(f"52H Zirve/Dip: {veri.get('hafta_52_en_dusuk')} - {veri.get('hafta_52_en_yuksek')} TL")
+        if veri.get("fk_orani"):
+            context_lines.append(f"F/K: {veri.get('fk_orani')} | PD/DD: {veri.get('pddd_orani')}")
+        if veri.get("hacim"):
+            context_lines.append(f"Hacim: {veri.get('hacim')}")
+        if veri.get("sektor"):
+            context_lines.append(f"Sektör: {veri.get('sektor')}")
+
+        teknik = veri.get("teknik_analiz")
+        if teknik and isinstance(teknik, dict):
+            pivotlar = teknik.get("pivotlar") or {}
+            mumlar = teknik.get("mum_formasyonlari") or []
+            mum_str = ", ".join(mumlar) if mumlar else "Standart Seans Kapanışı"
+            macd = teknik.get("macd") or {}
+            macd_durum = macd.get("kesisim", "Nötr")
+            context_lines.append(f"Teknik İndikatörler: RSI={teknik.get('rsi', 50)} | MACD={macd_durum} | Destek(S1)={pivotlar.get('s1_destek')} TL | Direnç(R1)={pivotlar.get('r1_direnc')} TL")
+            context_lines.append(f"Son Seans Mum Yapısı: {mum_str}")
+
+    context_text = "\n".join(context_lines)
+    rules_text = "\n".join(settings.AI_RULES)
 
     return f"""SYSTEM:
-Sen finans analistisin.
+{settings.AI_SYSTEM_PERSONA}
 
-RULES:
-- Sadece sana verilen anlık fiyat ve hacim verilerine göre kısa teknik ve momentum yorumu yap.
-- Asla kendi veritabanındaki eski fiyatları veya eski şirket haberlerini uydurma.
-- Kesin yatırım tavsiyesi verme.
-- SADECE JSON döndür.
-- Markdown yok. Ek açıklama yok.
+KURALLAR:
+{rules_text}
+- Son seans mum yapısını ve alıcı/satıcı gücünü hedef fiyat ile stop-loss seviyelerini belirlerken dikkate al.
+- Kullanıcı özetinde teknik jargon (marubozu, doji vb.) kullanmak yerine piyasanın yönünü ('alıcılar güçlü', 'dipten tepki geldi' gibi) sade Türkçeyle açıkla.
 
-RETURN:
+CIKTI FORMATI (SADECE GECERLI JSON DONDUR):
 {{
-"summary":"4 cümle özet",
-"outlook":"bullish|neutral|bearish",
-"risk":"low|medium|high",
-"key_points":["...", "...", "..."]
+  "summary": "Alıcı için en kritik 2-3 cümlelik net yatırım özeti. Mum yapısını ve fiyat cazibesini sade Türkçeyle özetle.",
+  "outlook": "bullish|neutral|bearish",
+  "risk": "low|medium|high",
+  "target_price": 0.0,
+  "stop_loss": 0.0,
+  "risk_reward_ratio": "1:X.X",
+  "key_points": [
+    "Değerleme ve Fiyat Seviyesi (F/K, PD/DD veya 52H Zirveye mesafe)",
+    "Ana Büyüme & Fırsat Faktörü",
+    "Dikkat Edilmesi Gereken Ana Risk"
+  ]
 }}
 
-{context}
+HISSE VERİLERİ:
+{context_text}
 """
 
 
 def _build_chat_prompt(soru: str, hisse_bilgi: str = "") -> str:
-    return (
-        f"Sen kısa ve öz cevap veren bir Türk borsa asistanısın. "
-        f"Türkçe cevapla, en fazla 2 paragraf. Kesin yatırım tavsiyesi verme."
-        f"{hisse_bilgi}\n"
-        f"Soru: {soru}"
-    )
+    """Zengin RAG bağlamıyla serbest AI asistan sohbet promptu."""
+    rules_text = "\n".join(settings.AI_RULES)
+    return f"""SYSTEM:
+{settings.AI_SYSTEM_PERSONA}
+
+KURALLAR:
+{rules_text}
+- Kullanıcının doğrudan sorduğu soruya odaklan.
+- Gereksiz dolgu cümleleri kurma, sorulan konuyu net, anlaşılır ve doğrudan açıkla.
+- Verilen finansal/teknik bilgileri soruyu cevaplarken gerekliyse referans al.
+
+HİSSE & PİYASA VERİSİ:
+{hisse_bilgi if hisse_bilgi else "Genel Borsa Sorgusu"}
+
+KULLANICI SORUSU:
+{soru}
+"""
 
 
-# ─── KEY ÇÖZÜCÜ ────────────────────────────────────────────────────────
+# ─── KEY ÇÖZÜCÜ ────────────────────────────────────────────────────────────
 
-def _resolve_key(provider: str, keys: dict | None = None) -> str:
+def _resolve_key(provider: str, keys: dict | str | None = None) -> str:
     """
     Verilen provider için aktif key'i döndürür.
     Öncelik: header'dan gelen key > settings.py'deki default key
     """
-    if keys:
+    if isinstance(keys, dict):
         header_key = keys.get(provider, "")
         if header_key:
             return header_key
+    elif isinstance(keys, str) and keys.strip():
+        return keys.strip()
 
     # Fallback: settings.py
     if provider == "gemini":
@@ -73,71 +116,118 @@ def _resolve_key(provider: str, keys: dict | None = None) -> str:
     return ""
 
 
-# ─── PROVIDER FONKSIYONLARI ────────────────────────────────────────────
+# ─── PROVIDER ÇAĞRILARI ───────────────────────────────────────────────────
 
-def _call_gemini(prompt: str, keys: dict | None = None) -> str:
-    """Google Gemini API çağrısı (model fallback desteği ile)"""
+def _call_gemini(prompt: str, keys: dict | str | None = None) -> tuple[str, str]:
+    """Google Gemini REST API çağrısı (Hızlı, 8s timeout, kota aşımında anında fallback)"""
     api_key = _resolve_key("gemini", keys)
     if not api_key:
         raise Exception("Gemini API key yok")
-    genai.configure(api_key=api_key)
-    
-    models_to_try = [
-        settings.MODEL_ADI,
-        "gemini-3.5-flash-lite",
-        "gemini-3.5-flash",
-        "gemini-flash-latest",
+
+    models = [
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
     ]
-    # Tekrarları kaldır ama sırayı koru
-    unique_models = list(dict.fromkeys(models_to_try))
-    
+
+    is_json = "CIKTI FORMATI" in prompt or "SADECE GECERLI JSON" in prompt
     last_err = None
-    for m in unique_models:
+
+    for m in models:
         try:
-            model = genai.GenerativeModel(
-                m,
-                generation_config=genai.GenerationConfig(
-                    temperature=0.2,
-                ),
-            )
-            response = model.generate_content(prompt)
-            if response.text and len(response.text.strip()) > 10:
-                return response.text
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "temperature": settings.AI_TEMPERATURE,
+                    "maxOutputTokens": settings.AI_MAX_TOKENS,
+                },
+            }
+            if is_json:
+                payload["generationConfig"]["responseMimeType"] = "application/json"
+
+            resp = requests.post(url, json=payload, timeout=8)
+            if resp.status_code == 200:
+                data = resp.json()
+                candidates = data.get("candidates", [])
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    if parts and "text" in parts[0]:
+                        return parts[0]["text"], "Aktif (Ücretsiz Kota)"
+            elif resp.status_code == 429:
+                raise Exception("Gemini günlük ücretsiz kota limiti (429) aşıldı.")
+            else:
+                last_err = Exception(f"Gemini {m} HTTP {resp.status_code}")
+                continue
         except Exception as e:
             last_err = e
+            if "429" in str(e) or "kota" in str(e).lower():
+                raise e
             continue
-            
+
     raise last_err or Exception("Gemini çağrısı başarısız oldu")
 
 
-def _call_groq(prompt: str, keys: dict | None = None) -> str:
-    """Groq API çağrısı (Llama 3.3)"""
+def _call_groq(prompt: str, keys: dict | str | None = None) -> tuple[str, str]:
+    """Groq API çağrısı (Hızlı model fallback zinciri)"""
     api_key = _resolve_key("groq", keys)
     if not api_key:
         raise Exception("Groq API key yok")
-    resp = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        json={
-            "model": "llama-3.3-70b-versatile",
-            "messages": [
-                {"role": "system", "content": "Sen finans analistisin. SADECE JSON döndür."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.2,
-            "max_tokens": 500,
-            "response_format": {"type": "json_object"},
-        },
-        timeout=15,
-    )
-    resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+
+    models = [
+        settings.GROQ_MODEL,
+        "qwen/qwen3.8-27b",
+        "groq/compound",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+    ]
+
+    is_json = "CIKTI FORMATI" in prompt or "SADECE GECERLI JSON" in prompt
+    token_limit = settings.AI_MAX_TOKENS if is_json else 600
+    last_err = None
+
+    for m in models:
+        try:
+            body = {
+                "model": m,
+                "messages": [
+                    {"role": "system", "content": f"{settings.AI_SYSTEM_PERSONA}" + (" SADECE JSON döndür." if is_json else "")},
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": settings.AI_TEMPERATURE,
+                "max_tokens": token_limit,
+            }
+            if is_json:
+                body["response_format"] = {"type": "json_object"}
+
+            resp = requests.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json=body,
+                timeout=settings.AI_REQUEST_TIMEOUT,
+            )
+            if resp.status_code == 200:
+                rem_req = resp.headers.get("x-ratelimit-remaining-requests")
+                lim_req = resp.headers.get("x-ratelimit-limit-requests")
+                if rem_req and lim_req:
+                    quota_info = f"{rem_req} / {lim_req} istek"
+                elif rem_req:
+                    quota_info = f"{rem_req} istek kaldı"
+                else:
+                    quota_info = "Aktif (Yüksek Kota)"
+                return resp.json()["choices"][0]["message"]["content"], quota_info
+            else:
+                last_err = Exception(f"Groq {m} HTTP {resp.status_code}: {resp.text}")
+        except Exception as e:
+            last_err = e
+            continue
+
+    raise last_err or Exception("Groq çağrısı başarısız oldu")
 
 
-def _call_openrouter(prompt: str, keys: dict | None = None) -> str:
+def _call_openrouter(prompt: str, keys: dict | None = None) -> tuple[str, str]:
     """OpenRouter API çağrısı"""
     api_key = _resolve_key("openrouter", keys)
     if not api_key:
@@ -151,22 +241,21 @@ def _call_openrouter(prompt: str, keys: dict | None = None) -> str:
             "X-Title": "Borsa Takip App",
         },
         json={
-            "model": "google/gemini-flash-1.5",
+            "model": settings.OPENROUTER_MODEL,
             "messages": [
-                {"role": "system", "content": "Sen finans analistisin. SADECE JSON döndür."},
+                {"role": "system", "content": f"{settings.AI_SYSTEM_PERSONA} SADECE JSON döndür."},
                 {"role": "user", "content": prompt},
             ],
-            "temperature": 0.2,
+            "temperature": settings.AI_TEMPERATURE,
         },
-        timeout=15,
+        timeout=settings.AI_REQUEST_TIMEOUT,
     )
     resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+    return resp.json()["choices"][0]["message"]["content"], "Aktif"
 
 
-# ─── FALLBACK ZİNCİRİ ──────────────────────────────────────────────────
+# ─── FALLBACK ZİNCİRİ ──────────────────────────────────────────────────────
 
-# Provider sırası (öncelik sırasına göre)
 _PROVIDER_NAMES = ["gemini", "groq", "openrouter"]
 _PROVIDER_FNS = {
     "gemini": _call_gemini,
@@ -175,23 +264,23 @@ _PROVIDER_FNS = {
 }
 
 
-def _call_with_fallback(prompt: str, keys: dict | None = None, preferred_provider: str | None = None) -> tuple[str, str]:
+def _call_with_fallback(
+    prompt: str,
+    keys: dict | None = None,
+    preferred_provider: str | None = None,
+) -> tuple[str, str, str]:
     """
     Provider zincirini dener.
-    Eğer preferred_provider belirtilmişse ve 'auto' değilse onu ilk sıraya alır.
-    Sadece key'i olan (kullanıcı veya settings.py) provider'ları dener.
-    Döndürür: (raw_response, provider_name)
+    Döndürür: (raw_response, provider_name, remaining_quota)
     """
     errors = []
-
-    # Öncelik sırasını ayarla
     provider_order = list(_PROVIDER_NAMES)
+
     if preferred_provider and preferred_provider.lower() in _PROVIDER_NAMES:
         pref = preferred_provider.lower()
         provider_order.remove(pref)
         provider_order.insert(0, pref)
 
-    # Hangi provider'ları deneyeceğimizi belirle
     providers_to_try = []
     for name in provider_order:
         resolved_key = _resolve_key(name, keys)
@@ -199,35 +288,56 @@ def _call_with_fallback(prompt: str, keys: dict | None = None, preferred_provide
             providers_to_try.append(name)
 
     if not providers_to_try:
-        raise Exception("Kullanılabilir AI sağlayıcı yok. API key giriniz veya sunucu ayarlarını kontrol ediniz.")
+        raise Exception(
+            "Kullanılabilir AI sağlayıcı bulunamadı. "
+            "Lütfen Ayarlar sayfasından API key giriniz veya sunucu ortam değişkenlerini kontrol ediniz."
+        )
 
     for name in providers_to_try:
         fn = _PROVIDER_FNS[name]
         try:
-            raw = fn(prompt, keys)
-            return raw, name
+            raw, quota = fn(prompt, keys)
+            return raw, name, quota
         except Exception as e:
             errors.append(f"{name}: {e}")
             continue
 
-    raise Exception(f"Tüm AI sağlayıcılar başarısız: {'; '.join(errors)}")
+    raise Exception(f"Tüm AI sağlayıcılar başarısız oldu: {'; '.join(errors)}")
 
 
-# ─── JSON PARSE ────────────────────────────────────────────────────────
+# ─── JSON PARSE ────────────────────────────────────────────────────────────
+
+def _clean_float(v) -> float:
+    if v is None:
+        return 0.0
+    try:
+        s = str(v).replace("TL", "").replace("₺", "").replace("%", "").strip()
+        return round(float(s), 2)
+    except Exception:
+        return 0.0
+
 
 def _parse_ai_json(raw: str) -> dict:
-    import re
-    clean = raw.replace("```json", "").replace("```", "").strip()
+    """Yapay zekanın ürettiği JSON yanıtını ayrıştırır."""
+    clean = raw.strip()
+    if clean.startswith("```"):
+        clean = clean.split("\n", 1)[-1]
+        clean = clean.rsplit("```", 1)[0]
+    clean = clean.strip()
+
     try:
-        # JSON bloğunu bul
+        import re
         match = re.search(r"\{.*\}", clean, re.DOTALL)
         if match:
             clean = match.group(0)
         parsed = json.loads(clean)
         return {
-            "summary": parsed.get("summary", "Analiz mevcut değil."),
+            "summary": parsed.get("summary", "Analiz özeti oluşturuldu."),
             "outlook": _normalize_outlook(parsed.get("outlook")),
             "risk": _normalize_risk(parsed.get("risk")),
+            "target_price": _clean_float(parsed.get("target_price")),
+            "stop_loss": _clean_float(parsed.get("stop_loss")),
+            "risk_reward_ratio": str(parsed.get("risk_reward_ratio", "")).strip(),
             "key_points": parsed.get("key_points", []),
         }
     except Exception:
@@ -238,7 +348,10 @@ def _parse_ai_json(raw: str) -> dict:
             "summary": safe_raw,
             "outlook": "neutral",
             "risk": "medium",
-            "key_points": ["Detaylı teknik analiz özetlendi."],
+            "target_price": 0.0,
+            "stop_loss": 0.0,
+            "risk_reward_ratio": "",
+            "key_points": ["Temel ve fiyat göstergeleri değerlendirildi."],
         }
 
 
@@ -260,29 +373,34 @@ def _normalize_risk(v) -> str:
     return "medium"
 
 
-# ─── PUBLIC API ─────────────────────────────────────────────────────────
+# ─── PUBLIC API ─────────────────────────────────────────────────────────────
 
-def hisse_analiz_yap(sembol: str, veri: dict | None = None, keys: dict | None = None, preferred_provider: str | None = None) -> dict:
+def hisse_analiz_yap(
+    sembol: str,
+    veri: dict | None = None,
+    keys: dict | None = None,
+    preferred_provider: str | None = None,
+) -> dict:
     """
     Hisse analizi yapar. Gemini → Groq → OpenRouter fallback zinciri.
-    keys: header'dan gelen opsiyonel API key'leri {"gemini": "...", "groq": "...", "openrouter": "..."}
-    preferred_provider: öncelikli çalıştırılması istenen model ("gemini", "groq", "openrouter", "auto")
-    Döndürür: {summary, outlook, risk, key_points, provider}
     """
     prompt = _build_prediction_prompt(sembol, veri)
-    raw, provider = _call_with_fallback(prompt, keys, preferred_provider=preferred_provider)
+    raw, provider, quota = _call_with_fallback(prompt, keys, preferred_provider=preferred_provider)
     result = _parse_ai_json(raw)
     result["provider"] = provider
+    result["remaining_quota"] = quota
     return result
 
 
-def ai_chat(soru: str, hisse_bilgi: str = "", keys: dict | None = None, preferred_provider: str | None = None) -> dict:
+def ai_chat(
+    soru: str,
+    hisse_bilgi: str = "",
+    keys: dict | None = None,
+    preferred_provider: str | None = None,
+) -> dict:
     """
     Serbest sohbet. Fallback zinciri ile.
-    keys: header'dan gelen opsiyonel API key'leri
-    preferred_provider: öncelikli çalıştırılması istenen model
-    Döndürür: {cevap, provider}
     """
     prompt = _build_chat_prompt(soru, hisse_bilgi)
-    raw, provider = _call_with_fallback(prompt, keys, preferred_provider=preferred_provider)
-    return {"cevap": raw, "provider": provider}
+    raw, provider, quota = _call_with_fallback(prompt, keys, preferred_provider=preferred_provider)
+    return {"cevap": raw, "provider": provider, "remaining_quota": quota}

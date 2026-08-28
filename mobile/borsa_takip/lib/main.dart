@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'screens/ana_sayfa/ana_sayfa_ekrani.dart';
 import 'screens/piyasa/hisse_ekrani.dart';
 import 'screens/ayarlar/ayarlar_ekrani.dart';
@@ -48,6 +49,9 @@ void callbackDispatcher() {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await initializeDateFormatting('tr_TR', null);
+  } catch (_) {}
   await ApiKeyManager.init();
 
   // WorkManager başlat
@@ -85,12 +89,11 @@ class BorsaTakipScrollBehavior extends ScrollBehavior {
     BuildContext context,
     Widget child,
     ScrollableDetails details,
-  ) => child;
+  ) =>
+      child;
   @override
   ScrollPhysics getScrollPhysics(BuildContext context) =>
-      const BouncingScrollPhysics(
-        decelerationRate: ScrollDecelerationRate.fast,
-      );
+      const ClampingScrollPhysics();
 }
 
 class BorsaTakipApp extends StatelessWidget {
@@ -131,20 +134,8 @@ class BorsaTakipApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: _EntrySelector(),
+      home: const AnaSayfa(),
     );
-  }
-}
-
-class _EntrySelector extends StatefulWidget {
-  @override
-  State<_EntrySelector> createState() => _EntrySelectorState();
-}
-
-class _EntrySelectorState extends State<_EntrySelector> {
-  @override
-  Widget build(BuildContext context) {
-    return const AnaSayfa();
   }
 }
 

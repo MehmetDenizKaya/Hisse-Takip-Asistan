@@ -124,10 +124,7 @@ def _call_gemini(prompt: str, keys: dict | str | None = None) -> tuple[str, str]
     if not api_key:
         raise Exception("Gemini API key yok")
 
-    models = [
-        "gemini-2.5-flash",
-        "gemini-2.5-pro",
-    ]
+    models = settings.GEMINI_MODELS
 
     is_json = "CIKTI FORMATI" in prompt or "SADECE GECERLI JSON" in prompt
     last_err = None
@@ -140,12 +137,13 @@ def _call_gemini(prompt: str, keys: dict | str | None = None) -> tuple[str, str]
                 "generationConfig": {
                     "temperature": settings.AI_TEMPERATURE,
                     "maxOutputTokens": settings.AI_MAX_TOKENS,
+                    "thinkingConfig": {"thinkingBudget": 0},
                 },
             }
             if is_json:
                 payload["generationConfig"]["responseMimeType"] = "application/json"
 
-            resp = requests.post(url, json=payload, timeout=8)
+            resp = requests.post(url, json=payload, timeout=settings.AI_REQUEST_TIMEOUT)
             if resp.status_code == 200:
                 data = resp.json()
                 candidates = data.get("candidates", [])
@@ -176,9 +174,9 @@ def _call_groq(prompt: str, keys: dict | str | None = None) -> tuple[str, str]:
     models = [
         settings.GROQ_MODEL,
         "qwen/qwen3.8-27b",
-        "groq/compound",
-        "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
+        "openai/gpt-oss-120b",
+        "groq/compound",
     ]
 
     is_json = "CIKTI FORMATI" in prompt or "SADECE GECERLI JSON" in prompt

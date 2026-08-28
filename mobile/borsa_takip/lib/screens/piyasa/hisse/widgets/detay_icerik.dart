@@ -67,20 +67,35 @@ class DetayIcerik extends StatelessWidget {
   // ──────────────────────────────────────────────────────────
   Widget _buildPriceHeader(List<num> prices) {
     final double sonFiyat = (detay['son_fiyat'] as num?)?.toDouble() ?? 0.0;
-    final double oncekiKapanis = (detay['onceki_kapanis'] as num?)?.toDouble() ?? sonFiyat;
+    final double rawDegisim = (detay['degisim_yuzdesi'] as num?)?.toDouble() ?? 0.0;
+    final double oncekiKapanis = (detay['onceki_kapanis'] as num?)?.toDouble() ?? 0.0;
 
-    double basePrice = oncekiKapanis;
+    double degisim = 0.0;
+    double fark = 0.0;
 
     if (selectedRange == '1d' || prices.isEmpty) {
-      basePrice = oncekiKapanis > 0 ? oncekiKapanis : ((detay['acilis'] as num?)?.toDouble() ?? sonFiyat);
+      degisim = rawDegisim;
+      if (oncekiKapanis > 0 && (sonFiyat - oncekiKapanis).abs() > 0.001) {
+        fark = sonFiyat - oncekiKapanis;
+      } else if (degisim != 0 && sonFiyat > 0) {
+        final double prev = sonFiyat / (1.0 + (degisim / 100.0));
+        fark = sonFiyat - prev;
+      } else {
+        fark = 0.0;
+      }
     } else {
-      // Seçili dönemin başlangıç fiyatı (Örn: 7 gün önce, 1 ay önce vb.)
-      basePrice = prices.first.toDouble();
+      // Çoklu gün aralıklarında (7G, 1A, 6A, 1Y)
+      if (prices.isNotEmpty) {
+        final double basePrice = prices.first.toDouble();
+        fark = sonFiyat - basePrice;
+        degisim = basePrice > 0 ? (fark / basePrice) * 100.0 : 0.0;
+      } else {
+        degisim = rawDegisim;
+        fark = 0.0;
+      }
     }
 
-    final double fark = sonFiyat - basePrice;
-    final double degisim = basePrice > 0 ? (fark / basePrice) * 100 : 0.0;
-    final bool isPos = fark >= 0;
+    final bool isPos = degisim >= 0;
     final Color badgeColor = isPos ? const Color(0xFF00D4AA) : const Color(0xFFFF4B4B);
 
     return Container(

@@ -26,9 +26,8 @@ API_KEY = GEMINI_KEY
 GEMINI_MODELS = [
     os.environ.get("MODEL_ADI", "gemini-2.5-flash"),
     "gemini-flash-latest",
-    "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
     "gemini-2.5-pro",
+    "gemini-3.7-flash",
 ]
 
 # Groq için varsayılan model (Ultra hızlı ve kesintisiz)
@@ -62,5 +61,5 @@ AI_DISCLAIMER = "Yapay zeka analizleri sadece bilgilendirme amaçlı olup yatır
 # 4. HİPERPARAMETRELER VE ZAMAN AŞIMI AYARLARI
 # ─────────────────────────────────────────────────────────────────────────────
 AI_TEMPERATURE = 0.1
-AI_MAX_TOKENS = 350
-AI_REQUEST_TIMEOUT = 12  # saniye
+AI_MAX_TOKENS = 1200
+AI_REQUEST_TIMEOUT = 20  # saniye

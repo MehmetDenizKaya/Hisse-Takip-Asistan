@@ -18,20 +18,20 @@ enum AppMode {
 /// Aktif uygulama modu.
 /// Standalone: kullanıcılar kendi key'lerini girer.
 /// Server: backend'deki sabit key kullanılır.
-const AppMode kAppMode = AppMode.standalone;
+const AppMode kAppMode = AppMode.server;
 
 /// 1. Geliştirme (Lokal Wi-Fi IP - Gerçek Telefon için)
-const String kLocalDevUrl = 'http://192.168.1.7:8000';
+const String kLocalDevUrl = 'https://hisse-takip-asistan.onrender.com';
 
 /// 2. Android Emülatör Adresi
-const String kEmulatorDevUrl = 'http://10.0.2.2:8000';
+const String kEmulatorDevUrl = 'https://hisse-takip-asistan.onrender.com';
 
 /// 3. Canlı Sunucu (Production - Render, VPS, Nginx veya Cloudflare URL)
-const String kProductionBaseUrl = 'https://api.borsatakip.com';
+const String kProductionBaseUrl = 'https://hisse-takip-asistan.onrender.com';
 
 /// Varsayılan Backend Adresi (Release modda canlı sunucu, Debug modda lokal Wi-Fi IP)
-String get kDefaultBackendBaseUrl => kReleaseMode ? kProductionBaseUrl : kLocalDevUrl;
+String get kDefaultBackendBaseUrl =>
+    kReleaseMode ? kProductionBaseUrl : kLocalDevUrl;
 
 /// Geriye dönük uyumluluk sabiti
 const String kBackendBaseUrl = kLocalDevUrl;
-
